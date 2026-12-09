@@ -1,0 +1,160 @@
+/* Persistent UI: top bar, menu, persistent CTA. */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  padding-top: env(safe-area-inset-top);
+  pointer-events: none;
+}
+.topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--topbar-h) + env(safe-area-inset-top) + 2.5rem);
+  background: linear-gradient(to bottom, rgba(20, 17, 15, 0.94) 0 55%, rgba(20, 17, 15, 0));
+  z-index: -1;
+}
+.topbar > * {
+  pointer-events: auto;
+}
+.topbar__logo {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.topbar__actions {
+  display: flex;
+  gap: 0.25rem;
+}
+.sound-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+.sound-icon i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+  transition: height var(--dur-ui) var(--ease-out);
+}
+[aria-pressed='true'] .sound-icon i:nth-child(1) { height: 9px; }
+[aria-pressed='true'] .sound-icon i:nth-child(2) { height: 14px; }
+[aria-pressed='true'] .sound-icon i:nth-child(3) { height: 6px; }
+.menu-icon {
+  display: grid;
+  gap: 6px;
+  width: 22px;
+}
+.menu-icon i {
+  display: block;
+  height: 1px;
+  background: currentColor;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+[aria-expanded='true'] .menu-icon i:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+[aria-expanded='true'] .menu-icon i:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--topbar-h) + 2rem) var(--gutter) 2rem;
+  background: var(--ink);
+}
+.menu[hidden] {
+  display: none;
+}
+.menu__list {
+  counter-reset: ch;
+}
+.menu__list a {
+  display: block;
+  padding-block: 0.15em;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--fs-display-s);
+  line-height: var(--lh-display);
+  text-decoration: none;
+}
+.menu__list a::before {
+  counter-increment: ch;
+  content: '0' counter(ch);
+  display: inline-block;
+  width: 3em;
+  font-family: var(--font-text);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  vertical-align: middle;
+  color: var(--kraft);
+  font-variant-numeric: tabular-nums;
+}
+.menu__list a:hover {
+  color: var(--amber-glow);
+}
+
+.cta-persistent {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out);
+}
+.cta-persistent:hover {
+  background: var(--amber-glow);
+}
+/* With JS, the CTA waits for Chapter 3 (M2 wires the trigger). */
+.js .cta-persistent:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.footer {
+  row-gap: 1rem;
+  padding-block: 4rem calc(6rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--salt-dim);
+}
+.footer > * {
+  grid-column: 1 / -1;
+}
+.footer__tagline {
+  color: var(--salt);
+  margin-bottom: 1rem;
+}
+@media (min-width: 900px) {
+  .footer__tagline { grid-column: 1 / span 8; }
+  .footer__concept { grid-column: 1 / span 6; }
+  .footer__credits { grid-column: 7 / span 6; text-align: right; }
+}

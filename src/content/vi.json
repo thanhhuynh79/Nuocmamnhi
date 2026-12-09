@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "{brand} — Nước mắm nhà thùng từ làng chài Cửa Bé",
+    "description": "Nước mắm nhà thùng từ làng chài Cửa Bé, Nha Trang. Cá cơm, muối, thời gian. Để bữa cơm nhà ngon hơn. Dự án ý tưởng của Quies Studio.",
+    "ogAlt": "Một giọt nước mắm màu hổ phách trên nền tối"
+  },
+  "tagline": {
+    "options": [
+      "Một giọt từ biển. Cả mâm cơm quây quần.",
+      "Mười một tháng trong bóng tối, để một bữa cơm sáng lên.",
+      "Từ làng chài Cửa Bé, về bàn ăn nhà bạn."
+    ]
+  },
+  "ui": {
+    "skip": "Bỏ qua phần mở đầu",
+    "home": "{brand}, về đầu trang",
+    "lang": "Ngôn ngữ",
+    "langSwitch": "Switch to English",
+    "langShort": "EN",
+    "soundOn": "Bật âm thanh",
+    "soundOff": "Tắt âm thanh",
+    "sound": "Âm thanh",
+    "menu": "Mục lục",
+    "menuClose": "Đóng mục lục",
+    "order": "Đặt mua",
+    "progress": "Tiến độ câu chuyện",
+    "placeholder": "Ảnh tạm"
+  },
+  "nav": {
+    "c1": "Trong thùng",
+    "c2": "Giọt đầu tiên",
+    "c3": "Vào chai",
+    "c4": "Rót",
+    "c5": "Mâm cơm",
+    "c6": "Làng chài Cửa Bé",
+    "c7": "Từ biển đến chai",
+    "c8": "Đặt mua"
+  },
+  "loader": {
+    "text": "Đang ủ…"
+  },
+  "c1": {
+    "label": "01 — Trong thùng",
+    "brandIntro": "{brand}, nước mắm nhà thùng từ làng chài Cửa Bé.",
+    "title": "Trước khi thành giọt, là cả một năm trong bóng tối.",
+    "sub": "Cá cơm Nha Trang, muối Hòn Khói, thường là ba phần cá, một phần muối. Chỉ có vậy, và thời gian.",
+    "month": "Tháng"
+  },
+  "c2": {
+    "label": "02 — Giọt đầu tiên",
+    "title": "Giọt đầu tiên. Nước mắm nhĩ.",
+    "sub": "Nước cốt rút lần đầu. Đậm, thơm, trong như hổ phách."
+  },
+  "c3": {
+    "label": "03 — Vào chai",
+    "title": "Hai thứ trong chai. Không thứ nào khác.",
+    "chipFish": "Cá cơm",
+    "chipSalt": "Muối",
+    "chipNoAdditive": "Không phụ gia",
+    "degree": "40°N",
+    "explainer": "Độ đạm (°N) là lượng đạm tự nhiên có trong nước mắm: số càng cao, vị càng đậm.",
+    "bottleAlt": "Chai thủy tinh đựng nước mắm màu hổ phách"
+  },
+  "c4": {
+    "label": "04 — Rót",
+    "title": "Rót một chén nhỏ.",
+    "sub": "Không cần nhiều. Một chén giữa mâm là đủ cho cả nhà."
+  },
+  "c5": {
+    "label": "05 — Mâm cơm",
+    "title": "Cả nhà ngồi xuống, là bữa cơm bắt đầu.",
+    "closing": "Đó là lý do chúng tôi làm nước mắm.",
+    "hint": "Chạm vào từng món",
+    "close": "Đóng",
+    "dishes": {
+      "chen": { "name": "Chén nước mắm", "memory": "Ở giữa mâm, ai cũng với tới được.", "how": "Nước chấm cơ bản: nước mắm, đường, chanh, nước ấm, tỏi ớt, nêm đến khi vừa miệng." },
+      "cakho": { "name": "Cá kho tộ", "memory": "Nồi đất kho liu riu từ chiều, cả xóm ngửi thấy.", "how": "Nước mắm vào từ đầu để thấm, thêm một chút cuối cùng cho thơm." },
+      "canhchua": { "name": "Canh chua", "memory": "Chua của me, ngọt của cá, mát cho ngày nắng.", "how": "Nêm nước mắm khi tắt bếp để giữ mùi." },
+      "raumuong": { "name": "Rau muống luộc", "memory": "Món rẻ nhất mâm, mà hết nhanh nhất.", "how": "Chấm thẳng vào chén nước mắm tỏi ớt." },
+      "trung": { "name": "Trứng chiên", "memory": "Món của mẹ khi về muộn.", "how": "Vài giọt nước mắm đánh cùng trứng, thay cho muối." },
+      "dualeo": { "name": "Dưa leo", "memory": "Giòn, mát, ăn kèm cho đỡ ngấy.", "how": "Không cần gì thêm. Hoặc chấm nhẹ một chút." },
+      "com": { "name": "Cơm", "memory": "Mỗi người một chén, ai về muộn vẫn được phần.", "how": "Một thìa nước mắm chan cơm nóng, ngày xưa vậy là đủ." }
+    }
+  },
+  "c6": {
+    "label": "06 — Làng chài Cửa Bé",
+    "title": "Làng chài Cửa Bé, Nha Trang.",
+    "founder": "Tôi lớn lên ở làng chài Cửa Bé, nơi mùi nước mắm là mùi của nhà.",
+    "founderSign": "Người sáng lập (lời tạm)",
+    "honesty": "Làng nghề đang đổi thay, nhưng mỗi thùng vẫn được ủ bằng tay và thời gian.",
+    "pin": "Cửa Bé, Nha Trang",
+    "photos": {
+      "01": "Thuyền thúng neo ở bến Cửa Bé lúc bình minh",
+      "02": "Lưới phơi trên bãi",
+      "03": "Giàn phơi cá cơm",
+      "04": "Dãy thùng gỗ trong nhà thùng",
+      "05": "Bàn tay trộn cá với muối",
+      "06": "Mặt nước cửa sông buổi sớm",
+      "07": "Thuyền đánh cá cập bến",
+      "08": "Muối hạt trong thúng",
+      "09": "Vòi rút nước mắm ở chân thùng",
+      "10": "Ngõ nhỏ trong làng chài"
+    }
+  },
+  "c7": {
+    "label": "07 — Từ biển đến chai",
+    "title": "Từ biển đến chai.",
+    "steps": [
+      { "title": "Đánh bắt cá cơm", "text": "Cá cơm đánh bắt ngoài khơi Nha Trang, đưa về bờ khi còn tươi." },
+      { "title": "Trộn muối", "text": "Trộn cá với muối hạt, thường ba phần cá, một phần muối." },
+      { "title": "Ủ chượp", "text": "Ủ trong thùng gỗ khoảng 11–15 tháng, tùy nhà thùng." },
+      { "title": "Rút nước mắm nhĩ", "text": "Mở vòi ở chân thùng, rút lấy nước cốt đầu tiên." },
+      { "title": "Đóng chai", "text": "Lắng, lọc, và đóng chai thủy tinh." }
+    ]
+  },
+  "c8": {
+    "label": "08 — Đặt mua",
+    "title": "Mang một chai về nhà.",
+    "sub": "Đây là dự án ý tưởng. Gửi lời nhắn, chúng tôi sẽ hồi âm.",
+    "order": "Đặt mua",
+    "gift": "Gửi quà cho người thân",
+    "degreeLabel": "Độ đạm",
+    "products": {
+      "everyday": { "name": "{brand} Thường Ngày", "desc": "Cho bữa cơm mỗi ngày." },
+      "first-press": { "name": "{brand} Giọt Đầu", "desc": "Nước mắm nhĩ rút lần đầu." },
+      "gift": { "name": "Hộp Quà Quây Quần", "desc": "Hai chai Giọt Đầu trong hộp gỗ." }
+    },
+    "form": {
+      "title": "Gửi lời nhắn",
+      "name": "Tên của bạn",
+      "email": "Email",
+      "product": "Sản phẩm",
+      "message": "Lời nhắn",
+      "giftTo": "Gửi tặng ai",
+      "submit": "Gửi",
+      "note": "Không thanh toán trực tuyến. Đây là dự án ý tưởng."
+    }
+  },
+  "footer": {
+    "concept": "Dự án ý tưởng của Quies Studio. Không phải sản phẩm thật.",
+    "credits": "Thiết kế và phát triển: Quies Studio",
+    "social": "Mạng xã hội"
+  },
+  "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ"
+}

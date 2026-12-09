@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "{brand} — Barrel-aged fish sauce from the fishing village of Cửa Bé",
+    "description": "Barrel-aged fish sauce from Cửa Bé, a fishing village in Nha Trang. Anchovies, salt, time. For a better family meal. A concept project by Quies Studio.",
+    "ogAlt": "A single amber drop of fish sauce on a dark background"
+  },
+  "tagline": {
+    "options": [
+      "One drop from the sea. The whole family at the table.",
+      "Eleven months in the dark, so one meal can glow.",
+      "From the fishing village of Cửa Bé to your table."
+    ]
+  },
+  "ui": {
+    "skip": "Skip the intro",
+    "home": "{brand}, back to top",
+    "lang": "Language",
+    "langSwitch": "Chuyển sang tiếng Việt",
+    "langShort": "VI",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "sound": "Sound",
+    "menu": "Contents",
+    "menuClose": "Close contents",
+    "order": "Order",
+    "progress": "Story progress",
+    "placeholder": "Placeholder image"
+  },
+  "nav": {
+    "c1": "Inside the barrel",
+    "c2": "The first drop",
+    "c3": "The bottle",
+    "c4": "The pour",
+    "c5": "The family table",
+    "c6": "Cửa Bé village",
+    "c7": "From sea to bottle",
+    "c8": "Order"
+  },
+  "loader": {
+    "text": "Fermenting…"
+  },
+  "c1": {
+    "label": "01 — Inside the barrel",
+    "brandIntro": "{brand}, barrel-aged fish sauce from the fishing village of Cửa Bé.",
+    "title": "Before it becomes a drop, a year in the dark.",
+    "sub": "Nha Trang anchovies, Hòn Khói salt, usually three parts fish to one part salt. Nothing else, only time.",
+    "month": "Month"
+  },
+  "c2": {
+    "label": "02 — The first drop",
+    "title": "The first drop. Nước mắm nhĩ.",
+    "sub": "The first extraction. Deep, fragrant, clear as amber."
+  },
+  "c3": {
+    "label": "03 — The bottle",
+    "title": "Two things in the bottle. Nothing else.",
+    "chipFish": "Anchovies",
+    "chipSalt": "Salt",
+    "chipNoAdditive": "No additives",
+    "degree": "40°N",
+    "explainer": "Protein degree (°N) is the natural protein in fish sauce: the higher the number, the deeper the taste.",
+    "bottleAlt": "A glass bottle of amber fish sauce"
+  },
+  "c4": {
+    "label": "04 — The pour",
+    "title": "Pour a small bowl.",
+    "sub": "You do not need much. One bowl in the middle is enough for everyone."
+  },
+  "c5": {
+    "label": "05 — The family table",
+    "title": "Everyone sits down, and the meal begins.",
+    "closing": "That is why we make fish sauce.",
+    "hint": "Tap each dish",
+    "close": "Close",
+    "dishes": {
+      "chen": { "name": "The bowl of fish sauce", "memory": "In the middle, within everyone's reach.", "how": "Basic dipping sauce: fish sauce, sugar, lime, warm water, garlic and chilli, adjusted until it tastes right." },
+      "cakho": { "name": "Cá kho tộ, caramelised fish in clay", "memory": "A clay pot simmering since the afternoon, the whole lane can smell it.", "how": "Fish sauce goes in at the start to soak in, and a little at the end for aroma." },
+      "canhchua": { "name": "Canh chua, sour soup", "memory": "Sour tamarind, sweet fish, cool on a hot day.", "how": "Season with fish sauce once the heat is off to keep the aroma." },
+      "raumuong": { "name": "Boiled morning glory", "memory": "The cheapest dish on the table, and the first to go.", "how": "Dip it straight into the garlic and chilli fish sauce." },
+      "trung": { "name": "Fried egg", "memory": "What mum made when someone came home late.", "how": "A few drops of fish sauce beaten into the egg, instead of salt." },
+      "dualeo": { "name": "Cucumber", "memory": "Crisp and cool, to balance the richness.", "how": "Nothing needed. Or a light dip." },
+      "com": { "name": "Rice", "memory": "A bowl for everyone, and one kept for whoever is late.", "how": "A spoon of fish sauce over hot rice. Once, that was a meal." }
+    }
+  },
+  "c6": {
+    "label": "06 — Cửa Bé village",
+    "title": "Cửa Bé, a fishing village in Nha Trang.",
+    "founder": "I grew up in Cửa Bé, where the smell of fish sauce is the smell of home.",
+    "founderSign": "Founder (placeholder note)",
+    "honesty": "The village is changing, but every barrel is still aged by hand and by time.",
+    "pin": "Cửa Bé, Nha Trang",
+    "photos": {
+      "01": "Basket boats moored at Cửa Bé at dawn",
+      "02": "Fishing nets drying on the shore",
+      "03": "Racks of drying anchovies",
+      "04": "A row of wooden barrels in the barrel house",
+      "05": "Hands mixing fish with salt",
+      "06": "The river mouth in early light",
+      "07": "A fishing boat coming in",
+      "08": "Coarse salt in a woven basket",
+      "09": "The tap at the base of a barrel",
+      "10": "A narrow lane in the fishing village"
+    }
+  },
+  "c7": {
+    "label": "07 — From sea to bottle",
+    "title": "From sea to bottle.",
+    "steps": [
+      { "title": "Catching anchovies", "text": "Anchovies caught off Nha Trang and brought ashore fresh." },
+      { "title": "Mixing with salt", "text": "Fish mixed with coarse salt, usually three parts fish to one part salt." },
+      { "title": "Fermenting", "text": "Aged in wooden barrels for about 11 to 15 months, depending on the barrel house." },
+      { "title": "Drawing the first press", "text": "The tap at the base is opened and the first extraction is drawn." },
+      { "title": "Bottling", "text": "Settled, filtered, and bottled in glass." }
+    ]
+  },
+  "c8": {
+    "label": "08 — Order",
+    "title": "Take a bottle home.",
+    "sub": "This is a concept project. Leave a message and we will reply.",
+    "order": "Order",
+    "gift": "Send as a gift",
+    "degreeLabel": "Protein degree",
+    "products": {
+      "everyday": { "name": "{brand} Everyday", "desc": "For the everyday family meal." },
+      "first-press": { "name": "{brand} First Drop", "desc": "The first extraction, nước mắm nhĩ." },
+      "gift": { "name": "The Gathering Box", "desc": "Two bottles of First Drop in a wooden box." }
+    },
+    "form": {
+      "title": "Leave a message",
+      "name": "Your name",
+      "email": "Email",
+      "product": "Product",
+      "message": "Message",
+      "giftTo": "Who is it for",
+      "submit": "Send",
+      "note": "No online payment. This is a concept project."
+    }
+  },
+  "footer": {
+    "concept": "Concept project by Quies Studio. Not a real product.",
+    "credits": "Design and development: Quies Studio",
+    "social": "Social"
+  },
+  "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ"
+}

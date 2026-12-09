@@ -1,0 +1,5 @@
+# Cloudflare Pages: `npx wrangler pages deploy` (or connect the Git repo in the dashboard,
+# build command `npm run build`, output directory `dist`).
+name = "nhi-concept"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

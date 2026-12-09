@@ -1,0 +1,192 @@
+/* Static layout for every chapter. This is also the reduced-motion and no-JS reading order.
+   Scroll scenes (M1+) pin and animate on top of this. */
+.chapter {
+  position: relative;
+  min-height: var(--vh100);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: calc(var(--topbar-h) + 3rem) clamp(4rem, 10vh, 8rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+.chapter__stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.chapter__copy {
+  row-gap: 1.25rem;
+  align-content: end;
+}
+.chapter__copy > * {
+  grid-column: 1 / -1;
+}
+@media (min-width: 900px) {
+  .chapter__copy > .display { grid-column: 1 / span 9; }
+  .chapter__copy > .sub,
+  .chapter__copy > .chips { grid-column: 1 / span 6; }
+  /* asymmetric placement: even chapters sit right of centre */
+  .c2 .chapter__copy > *,
+  .c4 .chapter__copy > * { grid-column: 5 / span 8; }
+}
+
+/* Generated placeholder stages: CSS only, zero bytes. Replaced by canvas/SVG scenes in M2–M4. */
+.ph {
+  position: absolute;
+  inset: 0;
+}
+.ph--barrel {
+  background:
+    radial-gradient(ellipse 28% 22% at 50% 42%, rgba(232, 166, 73, 0.55), rgba(200, 121, 28, 0.15) 45%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 50% 42%, #2a1d12, transparent 75%),
+    var(--ink);
+}
+.ph--drop {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(232, 166, 73, 0.9) 0 1.6vmin, rgba(200, 121, 28, 0.25) 2.4vmin, transparent 9vmin),
+    linear-gradient(to bottom, #1b1511, var(--ink));
+}
+.ph--bottle {
+  background:
+    linear-gradient(to top, rgba(200, 121, 28, 0.65) 0 45%, transparent 45%) 50% 30% / 14vmin 46vmin no-repeat,
+    radial-gradient(ellipse 30% 40% at 50% 45%, rgba(200, 121, 28, 0.18), transparent 70%),
+    var(--ink);
+}
+.ph--pour {
+  background:
+    linear-gradient(var(--amber), var(--amber)) 50% 0 / 2px 48% no-repeat,
+    radial-gradient(ellipse 18vmin 5vmin at 50% 52%, rgba(244, 239, 230, 0.85) 0 60%, transparent 62%),
+    var(--ink);
+}
+.ph--table {
+  background:
+    radial-gradient(circle at 50% 45%, var(--amber) 0 3vmin, var(--salt) 3.2vmin 5vmin, transparent 5.2vmin),
+    repeating-linear-gradient(90deg, #3a2a1d 0 18px, #33251a 18px 19px, #3d2c1f 19px 40px),
+    #34261b;
+  opacity: 0.55;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--salt);
+}
+.chip--badge {
+  border-color: var(--amber);
+  color: var(--amber-glow);
+  font-variant-numeric: tabular-nums;
+}
+.month {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.month__num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--fs-display-xl);
+  line-height: 1;
+  color: var(--amber-glow);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+.dishes,
+.steps {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 1rem;
+}
+@media (min-width: 900px) {
+  .dishes { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-template-columns: repeat(5, 1fr); }
+}
+.dishes h3,
+.steps h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
+}
+.dishes p,
+.steps p {
+  font-size: var(--fs-small);
+  color: var(--salt-dim);
+}
+.steps {
+  counter-reset: step;
+}
+.steps li::before {
+  counter-increment: step;
+  content: '0' counter(step);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--kraft);
+}
+
+.founder blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--fs-display-s);
+  line-height: 1.25;
+  max-width: 22em;
+}
+.founder figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--kraft);
+}
+.pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--fs-small);
+}
+.pin__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+  box-shadow: 0 0 0 6px rgba(200, 121, 28, 0.2);
+}
+.photos {
+  row-gap: var(--col-gap);
+  margin-top: 3rem;
+}
+.photos img {
+  grid-column: span 2;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--ink-2);
+}
+@media (min-width: 900px) {
+  .photos img { grid-column: span 6; }
+  .photos img:nth-child(1) { grid-column: 1 / span 7; }
+  .photos img:nth-child(2) { grid-column: 8 / span 5; align-self: end; }
+  .photos img:nth-child(3) { grid-column: 2 / span 5; }
+  .photos img:nth-child(4) { grid-column: 7 / span 6; }
+}
+.c6,
+.c7,
+.c8 {
+  justify-content: flex-start;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}

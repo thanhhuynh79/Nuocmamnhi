@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-i18n="meta.title"></title>
+    <meta name="description" data-i18n-attr="content:meta.description" />
+    <meta name="theme-color" content="#14110F" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="%SITE%/" />
+    <link rel="alternate" hreflang="vi" href="%SITE%/" />
+    <link rel="alternate" hreflang="en" href="%SITE%/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="%SITE%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" data-i18n-attr="content:meta.title" />
+    <meta property="og:description" data-i18n-attr="content:meta.description" />
+    <meta property="og:image" content="%SITE%/assets/social/og.jpg" />
+    <meta property="og:image:alt" data-i18n-attr="content:meta.ogAlt" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      document.documentElement.className = 'js';
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#c8" data-i18n="ui.skip"></a>
+
+    <header class="topbar" role="banner">
+      <a class="topbar__logo" href="#top" data-i18n-attr="aria-label:ui.home"><span class="wordmark" data-i18n="brand.name"></span></a>
+      <div class="topbar__actions">
+        <button class="ui-btn" type="button" data-action="lang" data-i18n-attr="aria-label:ui.langSwitch">
+          <span data-i18n="ui.langShort"></span>
+        </button>
+        <button class="ui-btn" type="button" data-action="sound" aria-pressed="false" data-i18n-attr="aria-label:ui.soundOn">
+          <span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button class="ui-btn" type="button" data-action="menu" aria-expanded="false" aria-controls="menu" data-i18n-attr="aria-label:ui.menu">
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="menu" class="menu" hidden data-i18n-attr="aria-label:ui.menu">
+      <ol class="menu__list">
+        <li><a href="#c1" data-i18n="nav.c1"></a></li>
+        <li><a href="#c2" data-i18n="nav.c2"></a></li>
+        <li><a href="#c3" data-i18n="nav.c3"></a></li>
+        <li><a href="#c4" data-i18n="nav.c4"></a></li>
+        <li><a href="#c5" data-i18n="nav.c5"></a></li>
+        <li><a href="#c6" data-i18n="nav.c6"></a></li>
+        <li><a href="#c7" data-i18n="nav.c7"></a></li>
+        <li><a href="#c8" data-i18n="nav.c8"></a></li>
+      </ol>
+    </nav>
+
+    <a class="cta-persistent" href="#c8" data-i18n="ui.order"></a>
+
+    <main id="top">
+      <!-- C1 Trong thùng -->
+      <section id="c1" class="chapter c1" aria-labelledby="c1-title">
+        <div class="chapter__stage" aria-hidden="true"><div class="ph ph--barrel"></div></div>
+        <div class="chapter__copy grid">
+          <p class="label" data-i18n="c1.label"></p>
+          <h1 id="c1-title" class="display">
+            <span class="visually-hidden" data-i18n="c1.brandIntro"></span>
+            <span data-i18n="c1.title"></span>
+          </h1>
+          <p class="sub" data-i18n="c1.sub"></p>
+          <p class="month" aria-hidden="true"><span class="label" data-i18n="c1.month"></span> <span class="month__num digits"><span>0</span><span>1</span></span></p>
+        </div>
+      </section>
+
+      <!-- C2 Giọt đầu tiên -->
+      <section id="c2" class="chapter c2" aria-labelledby="c2-title">
+        <div class="chapter__stage" aria-hidden="true"><div class="ph ph--drop"></div></div>
+        <div class="chapter__copy grid">
+          <p class="label" data-i18n="c2.label"></p>
+          <h2 id="c2-title" class="display" data-i18n="c2.title"></h2>
+          <p class="sub" data-i18n="c2.sub"></p>
+        </div>
+      </section>
+
+      <!-- C3 Vào chai -->
+      <section id="c3" class="chapter c3" aria-labelledby="c3-title">
+        <div class="chapter__stage" aria-hidden="true"><div class="ph ph--bottle"></div></div>
+        <div class="chapter__copy grid">
+          <p class="label" data-i18n="c3.label"></p>
+          <h2 id="c3-title" class="display" data-i18n="c3.title"></h2>
+          <!-- CONCEPT PLACEHOLDER, only claim what is true -->
+          <ul class="chips">
+            <li class="chip" data-i18n="c3.chipFish"></li>
+            <li class="chip" data-i18n="c3.chipSalt"></li>
+            <li class="chip" data-i18n="c3.chipNoAdditive"></li>
+            <li class="chip chip--badge" data-i18n="c3.degree"></li>
+          </ul>
+          <p class="sub sub--small" data-i18n="c3.explainer"></p>
+        </div>
+      </section>
+
+      <!-- C4 Rót -->
+      <section id="c4" class="chapter c4" aria-labelledby="c4-title">
+        <div class="chapter__stage" aria-hidden="true"><div class="ph ph--pour"></div></div>
+        <div class="chapter__copy grid">
+          <p class="label" data-i18n="c4.label"></p>
+          <h2 id="c4-title" class="display" data-i18n="c4.title"></h2>
+          <p class="sub" data-i18n="c4.sub"></p>
+        </div>
+      </section>
+
+      <!-- C5 Mâm cơm -->
+      <section id="c5" class="chapter c5" aria-labelledby="c5-title">
+        <div class="chapter__stage" aria-hidden="true"><div class="ph ph--table"></div></div>
+        <div class="chapter__copy grid">
+          <p class="label" data-i18n="c5.label"></p>
+          <h2 id="c5-title" class="display" data-i18n="c5.title"></h2>
+          <ul class="dishes">
+            <li><h3 data-i18n="c5.dishes.chen.name"></h3><p data-i18n="c5.dishes.chen.how"></p></li>
+            <li><h3 data-i18n="c5.dishes.cakho.name"></h3><p data-i18n="c5.dishes.cakho.memory"></p></li>
+            <li><h3 data-i18n="c5.dishes.canhchua.name"></h3><p data-i18n="c5.dishes.canhchua.memory"></p></li>
+            <li><h3 data-i18n="c5.dishes.raumuong.name"></h3><p data-i18n="c5.dishes.raumuong.memory"></p></li>
+            <li><h3 data-i18n="c5.dishes.trung.name"></h3><p data-i18n="c5.dishes.trung.memory"></p></li>
+            <li><h3 data-i18n="c5.dishes.dualeo.name"></h3><p data-i18n="c5.dishes.dualeo.memory"></p></li>
+            <li><h3 data-i18n="c5.dishes.com.name"></h3><p data-i18n="c5.dishes.com.memory"></p></li>
+          </ul>
+          <p class="display display--small" data-i18n="c5.closing"></p>
+        </div>
+      </section>
+
+      <!-- C6 Làng chài Cửa Bé -->
+      <section id="c6" class="chapter c6" aria-labelledby="c6-title">
+        <div class="chapter__copy grid">
+          <p class="label" data-i18n="c6.label"></p>
+          <h2 id="c6-title" class="display" data-i18n="c6.title"></h2>
+          <figure class="founder">
+            <blockquote data-i18n="c6.founder"></blockquote>
+            <figcaption data-i18n="c6.founderSign"></figcaption>
+          </figure>
+          <p class="sub" data-i18n="c6.honesty"></p>
+          <p class="pin"><span class="pin__dot" aria-hidden="true"></span><span data-i18n="c6.pin"></span></p>
+        </div>
+        <div class="photos grid">
+          <img src="/assets/photos/cuabe/01.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.01" />
+          <img src="/assets/photos/cuabe/02.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.02" />
+          <img src="/assets/photos/cuabe/03.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.03" />
+          <img src="/assets/photos/cuabe/04.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.04" />
+        </div>
+      </section>
+
+      <!-- C7 Từ biển đến chai -->
+      <section id="c7" class="chapter c7" aria-labelledby="c7-title">
+        <div class="chapter__copy grid">
+          <p class="label" data-i18n="c7.label"></p>
+          <h2 id="c7-title" class="display" data-i18n="c7.title"></h2>
+          <ol class="steps">
+            <li><h3 data-i18n="c7.steps.0.title"></h3><p data-i18n="c7.steps.0.text"></p></li>
+            <li><h3 data-i18n="c7.steps.1.title"></h3><p data-i18n="c7.steps.1.text"></p></li>
+            <li><h3 data-i18n="c7.steps.2.title"></h3><p data-i18n="c7.steps.2.text"></p></li>
+            <li><h3 data-i18n="c7.steps.3.title"></h3><p data-i18n="c7.steps.3.text"></p></li>
+            <li><h3 data-i18n="c7.steps.4.title"></h3><p data-i18n="c7.steps.4.text"></p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- C8 Đặt mua -->
+      <section id="c8" class="chapter c8" aria-labelledby="c8-title">
+        <div class="chapter__copy grid">
+          <p class="label" data-i18n="c8.label"></p>
+          <h2 id="c8-title" class="display" data-i18n="c8.title"></h2>
+          <p class="sub" data-i18n="c8.sub"></p>
+          <p class="actions">
+            <a class="btn btn--primary" href="#order" data-i18n="c8.order"></a>
+            <a class="btn" href="#order" data-i18n="c8.gift"></a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer grid" role="contentinfo">
+      <p class="footer__tagline display display--small" data-i18n="tagline.current"></p>
+      <p class="footer__concept" data-i18n="footer.concept"></p>
+      <p class="footer__credits" data-i18n="footer.credits"></p>
+    </footer>
+  </body>
+</html>

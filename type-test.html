@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Type and token test (dev only)</title>
+    <script type="module" src="/src/dev/type-test.ts"></script>
+  </head>
+  <body class="tt">
+    <main class="grid tt__main">
+      <p class="label">M0 · Type test · dev only, not shipped</p>
+      <section>
+        <p class="label">Fraunces 300 — display</p>
+        <p class="display" data-i18n="typeTest"></p>
+        <p class="display display--small" style="font-style: italic" data-i18n="typeTest"></p>
+        <p class="display display--small" style="font-weight: 400" data-i18n="typeTest"></p>
+      </section>
+      <section>
+        <p class="label">Be Vietnam Pro 400 / 500 / 600 — text</p>
+        <p class="sub" data-i18n="typeTest"></p>
+        <p style="font-weight: 500" data-i18n="typeTest"></p>
+        <p style="font-weight: 600" data-i18n="typeTest"></p>
+        <p class="sub" data-i18n="c1.sub"></p>
+      </section>
+      <section>
+        <p class="label">Tabular numerals (month counter must not jitter)</p>
+        <p class="month__num tt__months"></p>
+        <p class="tt__months-text num"></p>
+      </section>
+      <section>
+        <p class="label">Palette and contrast against --ink</p>
+        <ul class="tt__swatches"></ul>
+      </section>
+      <section>
+        <p class="label">Grid (4 mobile / 12 desktop)</p>
+        <div class="tt__cols"></div>
+      </section>
+      <section>
+        <p class="label">Fonts actually loaded</p>
+        <pre class="tt__fonts"></pre>
+      </section>
+    </main>
+  </body>
+</html>
