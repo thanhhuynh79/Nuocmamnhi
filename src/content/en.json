@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{brand} — Barrel-aged fish sauce from the fishing village of Cửa Bé",
-    "description": "Barrel-aged fish sauce from Cửa Bé, a fishing village in Nha Trang. Anchovies, salt, time. For a better family meal. A concept project by Quies Studio.",
+    "description": "First-press fish sauce from the barrel houses of Cửa Bé fishing village, Nha Trang. Anchovy, salt and time. Retail for families, wholesale for restaurants and resellers.",
     "ogAlt": "A single amber drop of fish sauce on a dark background"
   },
   "tagline": {
@@ -34,7 +34,18 @@
     "c5": "The family table",
     "c6": "Cửa Bé village",
     "c7": "From sea to bottle",
-    "c8": "Order"
+    "c8": "Order",
+    "story": "Our story",
+    "products": "Products",
+    "process": "Process",
+    "why": "Why {brand}",
+    "wholesale": "Wholesale",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "storyGroup": "The story",
+    "shopGroup": "Buy",
+    "heroCta": "See products",
+    "heroScroll": "Scroll for the story"
   },
   "loader": {
     "text": "Fermenting…"
@@ -165,7 +176,7 @@
   "c8": {
     "label": "08 — Order",
     "title": "Take a bottle home.",
-    "sub": "This is a concept project. Leave a message and we will reply.",
+    "sub": "Pick a bottle, send a message or call us. We will get back to you with the price and confirm your order.",
     "order": "Order",
     "gift": "Send as a gift",
     "degreeLabel": "Protein degree",
@@ -191,10 +202,10 @@
       "message": "Message",
       "giftTo": "Who is it for",
       "submit": "Send",
-      "note": "No online payment. This is a concept project.",
+      "note": "No online payment yet. We will contact you to confirm the order.",
       "required": "Please fill this in.",
       "invalidEmail": "That email does not look right.",
-      "sentConcept": "Thank you. This is a concept project, so your message was not sent. When it launches for real, we will reply by email.",
+      "sentConcept": "Online ordering is being set up. Please call or message us using the details under Contact.",
       "openingMail": "Opening your email app…",
       "giftMode": "Send a gift",
       "orderMode": "Order",
@@ -207,15 +218,85 @@
     "photoPending": "Product photo coming soon"
   },
   "footer": {
-    "concept": "Concept project by Quies Studio. Not a real product.",
-    "credits": "Design and development: Quies Studio",
+    "concept": "{brand} fish sauce · {village} fishing village, {city}, Khánh Hòa",
+    "credits": "Website by {studio}",
     "social": "Social",
     "lang": "Tiếng Việt",
     "photoCredits": "Photo credits",
-    "photoNote": "Illustrative photos used under Creative Commons licences, cropped and colour-graded. The bowl of fish sauce is composited into the table photo; the bottle is an antique museum bottle, filled and relabelled. None were taken in Cửa Bé. BY-SA images are shared under the same licence."
+    "photoNote": "Illustrative photos used under Creative Commons licences, cropped and colour-graded. The bowl of fish sauce is composited into the table photo; the bottle is a mock-up (an antique museum bottle, filled and relabelled), to be replaced with a real product photo. None were taken in Cửa Bé. BY-SA images are shared under the same licence."
   },
   "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ",
   "photo": {
     "illustrative": "Illustrative photo"
+  },
+  "why": {
+    "label": "Why {brand}",
+    "title": "Fish sauce for real family meals.",
+    "items": [
+      {
+        "title": "From {village} village",
+        "text": "Made in a barrel house in {village}, {city}, where fish sauce is tied to the sea and the boats."
+      },
+      {
+        "title": "Anchovy and salt",
+        "text": "Ingredients printed on the label: anchovy and salt."
+      },
+      {
+        "title": "Aged in wooden barrels",
+        "text": "Fish and salt rest in wooden barrels for months, then the first run is drawn off."
+      },
+      {
+        "title": "Straight from the barrel house",
+        "text": "Buy from the people who make it, and ask them anything."
+      }
+    ]
+  },
+  "wholesale": {
+    "label": "Wholesale",
+    "title": "Supplying restaurants, eateries and resellers.",
+    "sub": "Tell us the volume, pack size and delivery area, and we will send a quote.",
+    "points": [
+      "Volume pricing",
+      "Advice on pack sizes",
+      "Delivery schedule to suit you"
+    ],
+    "cta": "Ask for a wholesale quote"
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": "Common questions",
+    "items": [
+      {
+        "q": "What does the protein degree (°N) mean?",
+        "a": "It is the protein in the sauce, measured as grams of nitrogen per litre. The higher it is, the richer the taste. The first run from the barrel usually has the highest degree."
+      },
+      {
+        "q": "There are salt crystals at the bottom. Is that OK?",
+        "a": "Yes. Traditional fish sauce is salty and can crystallise in cool weather. It is salt, not sediment."
+      },
+      {
+        "q": "How do I store it?",
+        "a": "Keep the cap tight, store somewhere cool and dry, out of the sun. No need to refrigerate."
+      },
+      {
+        "q": "Where do you deliver, and how long does it take?",
+        "a": "We confirm delivery cost and time when you order. Send a message or call for details."
+      },
+      {
+        "q": "Do you sell wholesale?",
+        "a": "Yes. See Wholesale, or contact us for volume pricing."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Call, message or visit the barrel house.",
+    "address": "Address",
+    "phone": "Phone",
+    "zalo": "Zalo",
+    "email": "Email",
+    "pending": "Coming soon",
+    "map": "Open map",
+    "addressValue": "{village} fishing village, Vĩnh Trường ward, {city}, Khánh Hòa"
   }
 }

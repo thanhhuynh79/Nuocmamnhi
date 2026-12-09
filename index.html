@@ -39,6 +39,14 @@
 
     <header class="topbar" role="banner">
       <a class="topbar__logo" href="#top" data-i18n-attr="aria-label:ui.home"><span class="wordmark" data-i18n="brand.name"></span></a>
+      <nav class="topnav" data-i18n-attr="aria-label:ui.menu">
+        <a href="#c1" data-i18n="nav.story"></a>
+        <a href="#c8" data-i18n="nav.products"></a>
+        <a href="#c7" data-i18n="nav.process"></a>
+        <a href="#wholesale" data-i18n="nav.wholesale"></a>
+        <a href="#faq" data-i18n="nav.faq"></a>
+        <a href="#contact" data-i18n="nav.contact"></a>
+      </nav>
       <div class="topbar__actions">
         <button class="ui-btn" type="button" data-action="lang" data-i18n-attr="aria-label:ui.langSwitch">
           <span data-i18n="ui.langShort"></span>
@@ -53,16 +61,32 @@
     </header>
 
     <nav id="menu" class="menu" hidden data-i18n-attr="aria-label:ui.menu">
-      <ol class="menu__list">
-        <li><a href="#c1" data-i18n="nav.c1"></a></li>
-        <li><a href="#c2" data-i18n="nav.c2"></a></li>
-        <li><a href="#c3" data-i18n="nav.c3"></a></li>
-        <li><a href="#c4" data-i18n="nav.c4"></a></li>
-        <li><a href="#c5" data-i18n="nav.c5"></a></li>
-        <li><a href="#c6" data-i18n="nav.c6"></a></li>
-        <li><a href="#c7" data-i18n="nav.c7"></a></li>
-        <li><a href="#c8" data-i18n="nav.c8"></a></li>
-      </ol>
+      <div class="menu__inner">
+        <div class="menu__group">
+          <p class="label" data-i18n="nav.shopGroup"></p>
+          <ul class="menu__shop">
+            <li><a href="#c8" data-i18n="nav.products"></a></li>
+            <li><a href="#why" data-i18n="nav.why"></a></li>
+            <li><a href="#wholesale" data-i18n="nav.wholesale"></a></li>
+            <li><a href="#faq" data-i18n="nav.faq"></a></li>
+            <li><a href="#contact" data-i18n="nav.contact"></a></li>
+          </ul>
+          <a class="btn btn--primary menu__order" href="#order" data-i18n="ui.order"></a>
+        </div>
+        <div class="menu__group">
+          <p class="label" data-i18n="nav.storyGroup"></p>
+          <ol class="menu__list">
+            <li><a href="#c1" data-i18n="nav.c1"></a></li>
+            <li><a href="#c2" data-i18n="nav.c2"></a></li>
+            <li><a href="#c3" data-i18n="nav.c3"></a></li>
+            <li><a href="#c4" data-i18n="nav.c4"></a></li>
+            <li><a href="#c5" data-i18n="nav.c5"></a></li>
+            <li><a href="#c6" data-i18n="nav.c6"></a></li>
+            <li><a href="#c7" data-i18n="nav.c7"></a></li>
+            <li><a href="#c8" data-i18n="nav.c8"></a></li>
+          </ol>
+        </div>
+      </div>
     </nav>
 
     <a class="cta-persistent" href="#c8" data-i18n="ui.order"></a>
@@ -79,6 +103,7 @@
             <span data-i18n="c1.title"></span>
           </h1>
           <p class="sub" data-i18n="c1.sub"></p>
+          <p class="hero-cta"><a class="btn btn--primary" href="#c8" data-i18n="nav.heroCta"></a> <span class="hero-cta__hint label" data-i18n="nav.heroScroll"></span></p>
           <p class="month" aria-hidden="true"><span class="label" data-i18n="c1.month"></span> <span class="month__num digits"><span>0</span><span>1</span></span></p>
         </div>
         </div>
@@ -256,6 +281,49 @@
             </form>
           </div>
         </div>
+      </section>
+      <section id="why" class="biz biz--why grid" aria-labelledby="why-title">
+        <p class="label" data-i18n="why.label"></p>
+        <h2 id="why-title" class="display display--small" data-i18n="why.title"></h2>
+        <ul class="biz-cards">
+          <li><span class="biz-cards__num num" aria-hidden="true">01</span><h3 data-i18n="why.items.0.title"></h3><p data-i18n="why.items.0.text"></p></li>
+          <li><span class="biz-cards__num num" aria-hidden="true">02</span><h3 data-i18n="why.items.1.title"></h3><p data-i18n="why.items.1.text"></p></li>
+          <li><span class="biz-cards__num num" aria-hidden="true">03</span><h3 data-i18n="why.items.2.title"></h3><p data-i18n="why.items.2.text"></p></li>
+          <li><span class="biz-cards__num num" aria-hidden="true">04</span><h3 data-i18n="why.items.3.title"></h3><p data-i18n="why.items.3.text"></p></li>
+        </ul>
+      </section>
+      <section id="wholesale" class="biz biz--wholesale grid" aria-labelledby="wholesale-title">
+        <div class="biz-split__photo" aria-hidden="true"><img src="/assets/photos/story/barrel-row.webp" srcset="/assets/photos/story/barrel-row-640.webp 640w, /assets/photos/story/barrel-row.webp 1024w" sizes="(min-width: 900px) 45vw, 100vw" alt="" loading="lazy" decoding="async"></div>
+        <div class="biz-split__copy">
+          <p class="label" data-i18n="wholesale.label"></p>
+          <h2 id="wholesale-title" class="display display--small" data-i18n="wholesale.title"></h2>
+          <p class="sub" data-i18n="wholesale.sub"></p>
+          <ul class="biz-ticks">
+            <li data-i18n="wholesale.points.0"></li>
+            <li data-i18n="wholesale.points.1"></li>
+            <li data-i18n="wholesale.points.2"></li>
+          </ul>
+          <a class="btn btn--primary" href="#contact" data-i18n="wholesale.cta"></a>
+        </div>
+      </section>
+      <section id="faq" class="biz biz--faq grid" aria-labelledby="faq-title">
+        <p class="label" data-i18n="faq.label"></p>
+        <h2 id="faq-title" class="display display--small" data-i18n="faq.title"></h2>
+        <div class="faq-list">
+          <details><summary data-i18n="faq.items.0.q"></summary><p data-i18n="faq.items.0.a"></p></details>
+          <details><summary data-i18n="faq.items.1.q"></summary><p data-i18n="faq.items.1.a"></p></details>
+          <details><summary data-i18n="faq.items.2.q"></summary><p data-i18n="faq.items.2.a"></p></details>
+          <details><summary data-i18n="faq.items.3.q"></summary><p data-i18n="faq.items.3.a"></p></details>
+          <details><summary data-i18n="faq.items.4.q"></summary><p data-i18n="faq.items.4.a"></p></details>
+        </div>
+      </section>
+      <section id="contact" class="biz biz--contact grid" aria-labelledby="contact-title">
+        <p class="label" data-i18n="contact.label"></p>
+        <h2 id="contact-title" class="display display--small" data-i18n="contact.title"></h2>
+        <dl class="contact-list">
+          <!-- contact: generated at build time from src/content/brand.ts -->
+        </dl>
+        <p class="actions"><a class="btn btn--primary" href="#order" data-i18n="ui.order"></a></p>
       </section>
     </main>
 

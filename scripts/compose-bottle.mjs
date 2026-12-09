@@ -48,7 +48,7 @@ function label({ degree, volume }) {
     <text x="103" y="128" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" letter-spacing="2" fill="#3a2a18">CỬA BÉ · NHA TRANG</text>
     <circle cx="103" cy="158" r="17" fill="none" stroke="#7a2e18" stroke-width="1.2"/>
     <text x="103" y="163" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="13" fill="#7a2e18">${degree}°N</text>
-    <text x="103" y="194" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7" letter-spacing="1.5" fill="#3a2a18" fill-opacity="0.75">${volume} · CONCEPT · QUIES STUDIO</text>
+    <text x="103" y="194" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7" letter-spacing="1.5" fill="#3a2a18" fill-opacity="0.75">${volume} · NHA TRANG · VIỆT NAM</text>
     <rect width="26" height="214" fill="#000" fill-opacity="0.12"/>
     <rect x="180" width="27" height="214" fill="#000" fill-opacity="0.16"/>
   </g></svg>`);

@@ -37,6 +37,16 @@ function i18nHtml(): Plugin {
           })
           .join('\n              '));
         html = html.replace('<!-- product options: generated at build time -->', products.map((p) => `<option value="${p.id}" data-i18n="c8.products.${p.id}.name"></option>`).join(''));
+        // Contact details from brand.ts; empty channels read "Đang cập nhật".
+        const pending = '<dd data-i18n="contact.pending"></dd>';
+        const row = (key: string, dd: string) => `<div><dt data-i18n="contact.${key}"></dt>${dd}</div>`;
+        const map = `https://www.google.com/maps/search/?api=1&amp;query=${brand.geo.lat},${brand.geo.lng}`;
+        html = html.replace('<!-- contact: generated at build time from src/content/brand.ts -->', [
+          row('address', `<dd><span data-i18n="contact.addressValue"></span><br /><a href="${map}" rel="noopener" target="_blank" data-i18n="contact.map"></a></dd>`),
+          row('phone', brand.phone ? `<dd><a href="tel:${brand.phone.replace(/\s/g, '')}">${brand.phone}</a></dd>` : pending),
+          row('zalo', brand.zalo ? `<dd><a href="https://zalo.me/${brand.zalo}" rel="noopener" target="_blank">${brand.zalo}</a></dd>` : pending),
+          row('email', brand.contactEmail ? `<dd><a href="mailto:${brand.contactEmail}">${brand.contactEmail}</a></dd>` : pending),
+        ].join('\n          '));
         // 1. Attributes.
         html = html.replace(/<([a-zA-Z][\w-]*)\b([^>]*?)\sdata-i18n-attr="([^"]+)"([^>]*)>/g, (_m, tag, pre, spec, post) => {
           const selfClose = /\/\s*$/.test(post);

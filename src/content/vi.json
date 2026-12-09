@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{brand} — Nước mắm nhà thùng từ làng chài Cửa Bé",
-    "description": "Nước mắm nhà thùng từ làng chài Cửa Bé, Nha Trang. Cá cơm, muối, thời gian. Để bữa cơm nhà ngon hơn. Dự án ý tưởng của Quies Studio.",
+    "description": "Nước mắm nhĩ nhà thùng từ làng chài Cửa Bé, Nha Trang. Cá cơm, muối và thời gian. Mua lẻ cho gia đình, nhận sỉ cho nhà hàng và đại lý.",
     "ogAlt": "Một giọt nước mắm màu hổ phách trên nền tối"
   },
   "tagline": {
@@ -20,8 +20,8 @@
     "soundOn": "Bật âm thanh",
     "soundOff": "Tắt âm thanh",
     "sound": "Âm thanh",
-    "menu": "Mục lục",
-    "menuClose": "Đóng mục lục",
+    "menu": "Menu",
+    "menuClose": "Đóng menu",
     "order": "Đặt mua",
     "progress": "Tiến độ câu chuyện",
     "placeholder": "Ảnh tạm"
@@ -34,7 +34,18 @@
     "c5": "Mâm cơm",
     "c6": "Làng chài Cửa Bé",
     "c7": "Từ biển đến chai",
-    "c8": "Đặt mua"
+    "c8": "Đặt mua",
+    "story": "Câu chuyện",
+    "products": "Sản phẩm",
+    "process": "Quy trình",
+    "why": "Vì sao chọn {brand}",
+    "wholesale": "Đại lý & nhà hàng",
+    "faq": "Hỏi đáp",
+    "contact": "Liên hệ",
+    "storyGroup": "Câu chuyện",
+    "shopGroup": "Mua hàng",
+    "heroCta": "Xem sản phẩm",
+    "heroScroll": "Cuộn xuống để xem câu chuyện"
   },
   "loader": {
     "text": "Đang ủ…"
@@ -165,7 +176,7 @@
   "c8": {
     "label": "08 — Đặt mua",
     "title": "Mang một chai về nhà.",
-    "sub": "Đây là dự án ý tưởng. Gửi lời nhắn, chúng tôi sẽ hồi âm.",
+    "sub": "Chọn sản phẩm, gửi lời nhắn hoặc gọi cho chúng tôi. Chúng tôi sẽ liên hệ báo giá và xác nhận đơn.",
     "order": "Đặt mua",
     "gift": "Gửi quà cho người thân",
     "degreeLabel": "Độ đạm",
@@ -191,10 +202,10 @@
       "message": "Lời nhắn",
       "giftTo": "Gửi tặng ai",
       "submit": "Gửi",
-      "note": "Không thanh toán trực tuyến. Đây là dự án ý tưởng.",
+      "note": "Chưa thanh toán trực tuyến. Chúng tôi sẽ liên hệ để xác nhận đơn.",
       "required": "Vui lòng điền mục này.",
       "invalidEmail": "Email chưa đúng định dạng.",
-      "sentConcept": "Cảm ơn bạn. Đây là dự án ý tưởng nên lời nhắn chưa được gửi đi. Khi ra mắt thật, chúng tôi sẽ hồi âm qua email.",
+      "sentConcept": "Kênh nhận đơn qua website đang được thiết lập. Vui lòng gọi hoặc nhắn Zalo theo thông tin ở mục Liên hệ.",
       "openingMail": "Đang mở ứng dụng email của bạn…",
       "giftMode": "Gửi quà",
       "orderMode": "Đặt mua",
@@ -207,15 +218,85 @@
     "photoPending": "Ảnh sản phẩm đang cập nhật"
   },
   "footer": {
-    "concept": "Dự án ý tưởng của Quies Studio. Không phải sản phẩm thật.",
-    "credits": "Thiết kế và phát triển: Quies Studio",
+    "concept": "Nước mắm {brand} · Làng chài {village}, {city}, Khánh Hòa",
+    "credits": "Thiết kế website: {studio}",
     "social": "Mạng xã hội",
     "lang": "English",
     "photoCredits": "Nguồn ảnh",
-    "photoNote": "Ảnh minh hoạ dùng theo giấy phép Creative Commons, đã cắt cúp, chỉnh màu. Chén nước mắm được ghép vào ảnh mâm cơm. Chai là một chai thuỷ tinh cổ trong bảo tàng, được ghép màu nước mắm và nhãn Nhĩ. Không ảnh nào chụp tại Cửa Bé. Ảnh BY-SA được chia sẻ lại theo cùng giấy phép."
+    "photoNote": "Ảnh minh hoạ dùng theo giấy phép Creative Commons, đã cắt cúp, chỉnh màu. Chén nước mắm được ghép vào ảnh mâm cơm. Ảnh chai hiện là ảnh dựng (chai thuỷ tinh cổ trong bảo tàng, ghép màu nước mắm và nhãn Nhĩ), sẽ thay bằng ảnh chụp sản phẩm thật. Không ảnh nào chụp tại Cửa Bé. Ảnh BY-SA được chia sẻ lại theo cùng giấy phép."
   },
   "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ",
   "photo": {
     "illustrative": "Ảnh minh hoạ"
+  },
+  "why": {
+    "label": "Vì sao chọn {brand}",
+    "title": "Nước mắm cho bữa cơm thật.",
+    "items": [
+      {
+        "title": "Từ làng chài {village}",
+        "text": "Làm tại nhà thùng ở {village}, {city}, nơi nghề nước mắm gắn với biển và thuyền đánh cá."
+      },
+      {
+        "title": "Cá cơm và muối",
+        "text": "Thành phần ghi rõ trên nhãn: cá cơm và muối."
+      },
+      {
+        "title": "Ủ chượp trong thùng gỗ",
+        "text": "Cá và muối ủ lâu trong thùng gỗ, rồi rút lấy nước mắm nhĩ đầu tiên."
+      },
+      {
+        "title": "Đặt trực tiếp từ nhà thùng",
+        "text": "Mua thẳng từ người làm, hỏi gì cũng có người trả lời."
+      }
+    ]
+  },
+  "wholesale": {
+    "label": "Đại lý & nhà hàng",
+    "title": "Nhận sỉ cho nhà hàng, quán ăn và đại lý.",
+    "sub": "Cho biết số lượng, quy cách và khu vực giao, chúng tôi gửi báo giá phù hợp.",
+    "points": [
+      "Báo giá theo số lượng",
+      "Tư vấn quy cách đóng gói",
+      "Thoả thuận lịch giao hàng"
+    ],
+    "cta": "Liên hệ báo giá sỉ"
+  },
+  "faq": {
+    "label": "Hỏi đáp",
+    "title": "Câu hỏi thường gặp",
+    "items": [
+      {
+        "q": "Độ đạm (°N) là gì?",
+        "a": "Là lượng đạm trong nước mắm, tính bằng gam nitơ mỗi lít. Độ đạm càng cao, vị càng đậm. Nước mắm nhĩ rút lần đầu thường có độ đạm cao nhất."
+      },
+      {
+        "q": "Nước mắm có hạt muối ở đáy chai, có sao không?",
+        "a": "Không sao. Nước mắm truyền thống nhiều muối nên có thể kết tinh khi trời lạnh. Đó là muối, không phải cặn bẩn."
+      },
+      {
+        "q": "Bảo quản thế nào?",
+        "a": "Đậy kín nắp, để nơi khô mát, tránh nắng. Không cần để tủ lạnh."
+      },
+      {
+        "q": "Giao hàng ở đâu, bao lâu?",
+        "a": "Chúng tôi xác nhận phí và thời gian giao khi bạn đặt. Gửi lời nhắn hoặc gọi để được báo cụ thể."
+      },
+      {
+        "q": "Có bán sỉ không?",
+        "a": "Có. Xem mục Đại lý & nhà hàng hoặc liên hệ để nhận báo giá theo số lượng."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Liên hệ",
+    "title": "Gọi, nhắn hoặc ghé nhà thùng.",
+    "address": "Địa chỉ",
+    "phone": "Điện thoại",
+    "zalo": "Zalo",
+    "email": "Email",
+    "pending": "Đang cập nhật",
+    "map": "Xem bản đồ",
+    "addressValue": "Làng chài {village}, phường Vĩnh Trường, {city}, Khánh Hòa"
   }
 }
