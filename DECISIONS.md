@@ -22,3 +22,20 @@ Decisions made without asking, per brief section 9.4. Newest at the bottom of ea
 | 14 | `type-test.html` is served by `vite dev` only, not shipped | M0 acceptance page for diacritics, numerals, contrast and grid. |
 | 15 | Placeholder domain `https://nhi.quies.studio` in `brand.siteUrl` | Needed for absolute canonical / OG URLs. Set the real one before deploy. |
 | 16 | Product names (Thường Ngày / Giọt Đầu / Hộp Quà Quây Quần), °N values, and the claims “muối Hòn Khói”, “3:1”, “11–15 tháng”, “Không phụ gia” are **CONCEPT PLACEHOLDERS** | Waiting for owner confirmation (section 11 item 4). |
+
+## M1
+
+| # | Decision | Why |
+|---|---|---|
+| 17 | Lenis smooth scroll only on non-touch devices in full motion; native scroll on touch | Native momentum is what iOS users expect and the most reliable on old Safari. |
+| 18 | Sequence player keeps every frame as a compressed Blob and decodes only a window around the playhead (LRU: 32 desktop, 14 mobile) | A decoded 1080p frame is 8 MB; 120 of them would crash old iPhones. |
+| 19 | Frames load coarse-to-fine (every 16th, 8th, 4th, 2nd, then all) | Scrubbing works after ~8 requests; the loader waits only for that first pass. |
+| 20 | Canvas backing size never exceeds the source frame size (and DPR is capped at 2) | No wasted memory on 3× phones. |
+| 21 | Sequences are discovered by a Vite plugin (`virtual:seq-manifest`) from `public/assets/seq/` | Adding footage is a file drop. |
+| 22 | The generated `_demo` barrel sequence is used only in dev and `npm run build:demo`, stripped from production, and git-ignored | It is a test asset, not a placeholder to ship. Production C1 shows the CSS stage until M2's drawn scene or real footage. |
+| 23 | Pin lengths are in viewport heights, ×0.75 on mobile; `ignoreMobileResize` on | Shorter film on phones; iOS address bar does not re-layout pins. |
+| 24 | Eases registered as GSAP CustomEase `enter` (.22,1,.36,1) and `move` (.65,0,.35,1) | One motion system in CSS and JS. |
+| 25 | Loader: drop forms while real work loads (i18n, fonts, C1 first pass), min 1.2 s, cap 4.5 s, CSS failsafe hides it after 7 s if JS dies | Never flashes, never traps. Measured 2.2 s total on a local server. |
+| 26 | Reduced motion: no pinning, no Lenis, one still frame, counter shows 11. Data saver: one still frame only | Measured: data saver requests exactly 1 frame. |
+| 27 | Liquid-level line fills from the bottom up, with a small glowing meniscus | It reads as a liquid rising, not a generic scrollbar. Decorative, `aria-hidden`. |
+| 28 | Persistent order button appears once C3 is 40% into view and stays to the end | Brief: CTA from Chapter 3 onward. |

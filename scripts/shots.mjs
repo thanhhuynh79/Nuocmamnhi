@@ -1,7 +1,7 @@
 /**
- * Milestone screenshots: 390×844 and 1440×900, 5 scroll positions, plus checks.
- *   npm run build && npm run shots -- [label]
- * Serves dist/ with `vite preview`; type-test.html is captured from `vite dev`.
+ * Milestone screenshots and checks: 390×844 and 1440×900, 5 scroll positions, plus loader,
+ * language toggle, reduced motion, data saver and no-JS.
+ *   npm run build:demo && npm run shots -- m1
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,71 +12,130 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const label = process.argv[2] ?? 'latest';
 const out = `shots/${label}`;
+fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 
 function serve(cmd, port) {
   const p = spawn(process.execPath, ['node_modules/vite/bin/vite.js', cmd, '--port', String(port), '--strictPort'], { stdio: 'pipe' });
-  return new Promise((res) => {
-    p.stdout.on('data', (d) => String(d).includes(String(port)) && res(p));
-  });
+  return new Promise((res) => p.stdout.on('data', (d) => String(d).includes(String(port)) && res(p)));
 }
 
+const URL_ = 'http://localhost:4173/';
 const preview = await serve('preview', 4173);
-const dev = await serve('dev', 5179);
 const browser = await chromium.launch();
-const sizes = [
-  { name: 'mobile', width: 390, height: 844 },
-  { name: 'desktop', width: 1440, height: 900 },
-];
 const report = [];
 
-try {
-  for (const s of sizes) {
-    const ctx = await browser.newContext({ viewport: { width: s.width, height: s.height }, deviceScaleFactor: 1 });
-    const page = await ctx.newPage();
-    const errors = [];
-    page.on('pageerror', (e) => errors.push(String(e)));
-    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-    await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
-    const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-    for (const [i, f] of [0, 0.25, 0.5, 0.75, 1].entries()) {
-      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(max * f));
-      await page.waitForTimeout(300);
-      await page.screenshot({ path: `${out}/${s.name}-${i + 1}-${Math.round(f * 100)}.png` });
+async function newPage(opts = {}, init) {
+  const ctx = await browser.newContext({ deviceScaleFactor: 1, ...opts });
+  if (init) await ctx.addInitScript(init);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  return { ctx, page, errors };
+}
+
+const state = (page) =>
+  page.evaluate(() => {
+    const fill = document.querySelector('.level__fill');
+    const m = fill ? getComputedStyle(fill).transform : '';
+    const scaleY = m.startsWith('matrix') ? Number(m.slice(7, -1).split(',')[3]) : 0;
+    const canvas = document.querySelector('canvas.seq');
+    let seqPixel = null;
+    if (canvas && canvas.width > 1) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 1;
+      c.getContext('2d').drawImage(canvas, canvas.width / 2, canvas.height * 0.46, 1, 1, 0, 0, 1, 1);
+      seqPixel = [...c.getContext('2d').getImageData(0, 0, 1, 1).data.slice(0, 3)];
     }
-    // Language toggle check
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    return {
+      y: Math.round(scrollY),
+      level: Number(scaleY.toFixed(3)),
+      month: document.querySelector('.month__num')?.textContent,
+      cta: document.querySelector('.cta-persistent')?.classList.contains('is-visible'),
+      seqPixel,
+    };
+  });
+
+async function settle(page, y) {
+  await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y);
+  await page.waitForTimeout(1400); // Lenis + scrub catch up
+}
+
+try {
+  for (const s of [
+    { name: 'mobile', viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },
+    { name: 'desktop', viewport: { width: 1440, height: 900 } },
+  ]) {
+    const { ctx, page, errors } = await newPage({ viewport: s.viewport, hasTouch: s.hasTouch, isMobile: s.isMobile });
+    const t0 = Date.now();
+    await page.goto(URL_);
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: `${out}/${s.name}-0-loader.png` });
+    await page.waitForFunction(() => document.documentElement.classList.contains('is-loaded'), null, { timeout: 10000 });
+    const loaderMs = Date.now() - t0;
+    const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const c1len = await page.evaluate(() => {
+      const st = document.getElementById('c1').parentElement; // pin-spacer
+      return st.offsetHeight - innerHeight;
+    });
+    const positions = [
+      ['c1-start', 0],
+      ['c1-mid', Math.round(c1len * 0.5)],
+      ['c1-end', Math.max(0, c1len - 2)],
+      ['mid-page', Math.round(max * 0.5)],
+      ['end', max],
+    ];
+    const rows = [];
+    for (const [i, [name, y]] of positions.entries()) {
+      await settle(page, y);
+      await page.screenshot({ path: `${out}/${s.name}-${i + 1}-${name}.png` });
+      rows.push({ at: name, ...(await state(page)) });
+    }
+    await settle(page, 0);
     await page.click('[data-action="lang"]');
     await page.waitForFunction(() => document.documentElement.lang === 'en');
-    const h1en = await page.textContent('#c1-title');
     await page.screenshot({ path: `${out}/${s.name}-en.png` });
-    await page.click('[data-action="lang"]');
-    await page.waitForFunction(() => document.documentElement.lang === 'vi');
-    const h1vi = await page.textContent('#c1-title');
-    const fonts = await page.evaluate(() => [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.weight}`))]);
-    report.push({ size: s.name, errors, h1vi: h1vi?.trim().replace(/\s+/g, ' '), h1en: h1en?.trim().replace(/\s+/g, ' '), fonts });
-
-    // Type test page
-    await page.goto('http://localhost:5179/type-test.html', { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(300);
-    await page.screenshot({ path: `${out}/${s.name}-typetest.png`, fullPage: true });
+    report.push({ size: s.name, loaderMs, scrollMax: max, c1PinPx: c1len, errors, rows });
     await ctx.close();
   }
-  // No-JS reading order
-  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-  const page = await ctx.newPage();
-  await page.goto('http://localhost:4173/');
-  const text = await page.evaluate(() => document.body.innerText.length);
-  await page.screenshot({ path: `${out}/nojs-mobile.png` });
-  report.push({ nojs_text_chars: text });
-  await ctx.close();
+
+  // Reduced motion: no pin, still frame, counter at 11.
+  {
+    const { ctx, page, errors } = await newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    await page.goto(URL_);
+    await page.waitForFunction(() => document.documentElement.classList.contains('is-loaded'), null, { timeout: 10000 });
+    await page.waitForTimeout(600);
+    const pinned = await page.evaluate(() => !!document.querySelector('.pin-spacer'));
+    await page.screenshot({ path: `${out}/reduced-motion.png` });
+    report.push({ reducedMotion: { errors, pinned, ...(await state(page)) } });
+    await ctx.close();
+  }
+  // Data saver: frames requested should be ~1 (poster only).
+  {
+    const { ctx, page, errors } = await newPage({ viewport: { width: 390, height: 844 } }, () => {
+      Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true });
+    });
+    let frames = 0;
+    page.on('request', (r) => r.url().includes('/assets/seq/') && frames++);
+    await page.goto(URL_);
+    await page.waitForFunction(() => document.documentElement.classList.contains('is-loaded'), null, { timeout: 10000 });
+    await settle(page, 600);
+    report.push({ saveData: { errors, framesRequested: frames, ...(await state(page)) } });
+    await ctx.close();
+  }
+  // No JS
+  {
+    const { ctx, page } = await newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    await page.goto(URL_);
+    await page.screenshot({ path: `${out}/nojs-mobile.png` });
+    report.push({ noJs: { textChars: await page.evaluate(() => document.body.innerText.length) } });
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   preview.kill();
-  dev.kill();
 }
 fs.writeFileSync(`${out}/report.json`, JSON.stringify(report, null, 2));
-console.log(JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report, null, 1));
 process.exit(0);

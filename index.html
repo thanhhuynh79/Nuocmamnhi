@@ -26,6 +26,17 @@
   <body>
     <a class="skip-link" href="#c8" data-i18n="ui.skip"></a>
 
+    <!-- C0 Loader: only shown with JS; CSS failsafe hides it after 7 s if scripts never run. -->
+    <div class="loader" aria-hidden="true">
+      <svg class="loader__drop" viewBox="0 0 24 34" width="24" height="34"><path d="M12 0C12 0 0 15 0 22a12 12 0 0 0 24 0C24 15 12 0 12 0z" /></svg>
+      <svg class="loader__ripple" viewBox="0 0 240 60" width="240" height="60"><ellipse cx="120" cy="30" rx="118" ry="26" /><ellipse cx="120" cy="30" rx="80" ry="17" /><ellipse cx="120" cy="30" rx="46" ry="10" /></svg>
+      <span class="loader__mark wordmark" data-i18n="brand.name"></span>
+      <p class="loader__text label" data-i18n="loader.text"></p>
+      <div class="loader__bar"><i></i></div>
+    </div>
+
+    <div class="level" aria-hidden="true"><i class="level__fill"></i><i class="level__meniscus"></i></div>
+
     <header class="topbar" role="banner">
       <a class="topbar__logo" href="#top" data-i18n-attr="aria-label:ui.home"><span class="wordmark" data-i18n="brand.name"></span></a>
       <div class="topbar__actions">

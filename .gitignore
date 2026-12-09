@@ -4,3 +4,4 @@ dist
 *.log
 .wrangler
 shots/
+public/assets/seq/_demo/

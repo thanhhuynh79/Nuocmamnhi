@@ -1,0 +1,84 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import type { Plugin } from 'vite';
+
+/**
+ * Discovers footage sequences on disk so that adding footage is a file drop:
+ *   public/assets/seq/<name>/<desktop|mobile>/frame_0001.webp …  (+ optional poster.webp)
+ * Exposes them as `virtual:seq-manifest`. Folders starting with "_" (the generated demo) are
+ * only included in dev or when NHI_DEMO=1, and are deleted from dist otherwise.
+ */
+const VIRTUAL = 'virtual:seq-manifest';
+const RESOLVED = '\0' + VIRTUAL;
+const FRAME = /^frame_(\d{4})\.(webp|jpg|jpeg|avif|png)$/;
+
+export function seqManifest(): Plugin {
+  let root = '';
+  let includeDemo = false;
+  let outDir = 'dist';
+  const seqDir = () => path.join(root, 'public/assets/seq');
+
+  async function scan() {
+    const out: Record<string, Record<string, unknown>> = {};
+    if (!fs.existsSync(seqDir())) return out;
+    for (const name of fs.readdirSync(seqDir())) {
+      if (name.startsWith('_') && !includeDemo) continue;
+      const dir = path.join(seqDir(), name);
+      if (!fs.statSync(dir).isDirectory()) continue;
+      for (const variant of ['desktop', 'mobile']) {
+        const vdir = path.join(dir, variant);
+        if (!fs.existsSync(vdir)) continue;
+        const frames = fs.readdirSync(vdir).filter((f) => FRAME.test(f)).sort();
+        if (!frames.length) continue;
+        const ext = FRAME.exec(frames[0])![2];
+        const meta = await sharp(path.join(vdir, frames[0])).metadata();
+        const poster = fs.readdirSync(vdir).find((f) => /^poster\.(webp|jpg|jpeg|avif|png)$/.test(f));
+        (out[name] ??= {})[variant] = {
+          base: `/assets/seq/${name}/${variant}/`,
+          count: frames.length,
+          ext,
+          width: meta.width,
+          height: meta.height,
+          ...(poster ? { poster: `/assets/seq/${name}/${variant}/${poster}` } : {}),
+        };
+      }
+    }
+    return out;
+  }
+
+  return {
+    name: 'nhi-seq-manifest',
+    configResolved(c) {
+      root = c.root;
+      outDir = path.resolve(c.root, c.build.outDir);
+      includeDemo = c.command === 'serve' || process.env.NHI_DEMO === '1';
+    },
+    resolveId(id) {
+      return id === VIRTUAL ? RESOLVED : undefined;
+    },
+    async load(id) {
+      if (id !== RESOLVED) return;
+      return `export default ${JSON.stringify(await scan())};`;
+    },
+    configureServer(server) {
+      server.watcher.add(seqDir());
+      const reload = (f: string) => {
+        if (!f.includes(`${path.sep}seq${path.sep}`)) return;
+        const mod = server.moduleGraph.getModuleById(RESOLVED);
+        if (mod) server.moduleGraph.invalidateModule(mod);
+        server.ws.send({ type: 'full-reload' });
+      };
+      server.watcher.on('add', reload);
+      server.watcher.on('unlink', reload);
+    },
+    closeBundle() {
+      if (includeDemo) return;
+      const seqOut = path.join(outDir, 'assets/seq');
+      if (!fs.existsSync(seqOut)) return;
+      for (const name of fs.readdirSync(seqOut)) {
+        if (name.startsWith('_')) fs.rmSync(path.join(seqOut, name), { recursive: true, force: true });
+      }
+    },
+  };
+}

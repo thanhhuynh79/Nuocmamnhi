@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import vi from './src/content/vi.json';
 import { brand } from './src/content/brand';
+import { seqManifest } from './scripts/seq-manifest-plugin';
 import { escapeHtml, lookup, parseAttrSpec, type Dict } from './src/engine/i18n-core';
 
 /**
@@ -43,7 +44,7 @@ function i18nHtml(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [i18nHtml()],
+  plugins: [i18nHtml(), seqManifest()],
   build: {
     // iOS Safari 15+ is a hard requirement.
     target: ['es2020', 'safari15'],

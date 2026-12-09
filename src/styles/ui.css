@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: calc(var(--topbar-h) + env(safe-area-inset-top) + 2.5rem);
-  background: linear-gradient(to bottom, rgba(20, 17, 15, 0.94) 0 55%, rgba(20, 17, 15, 0));
+  background: linear-gradient(to bottom, rgba(20, 17, 15, 0.8), rgba(20, 17, 15, 0.45) 50%, rgba(20, 17, 15, 0));
   z-index: -1;
 }
 .topbar > * {
@@ -157,4 +157,125 @@
   .footer__tagline { grid-column: 1 / span 8; }
   .footer__concept { grid-column: 1 / span 6; }
   .footer__credits { grid-column: 7 / span 6; text-align: right; }
+}
+
+/* C0 Loader */
+.loader {
+  display: none;
+}
+.js .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #000;
+  /* Failsafe: if JS never removes the loader, it gets out of the way on its own. */
+  animation: loader-failsafe 0.6s 7s forwards;
+}
+@keyframes loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.loader.is-running {
+  animation: none;
+}
+.loader__drop {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  margin-left: -12px;
+  fill: var(--amber);
+  filter: drop-shadow(0 0 10px rgba(232, 166, 73, 0.45));
+  transform: scale(0);
+}
+.motion-static .loader__drop {
+  display: none;
+}
+.loader__ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(60vw, 240px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: var(--amber-glow);
+  stroke-width: 1;
+  overflow: visible;
+}
+.loader__ripple ellipse {
+  opacity: 0;
+}
+.loader__mark {
+  position: relative;
+  font-size: clamp(3rem, 2rem + 4vw, 5rem);
+  opacity: 0;
+}
+.loader__text {
+  position: absolute;
+  bottom: calc(12% + 1.25rem + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--kraft);
+}
+.loader__bar {
+  position: absolute;
+  bottom: calc(12% + env(safe-area-inset-bottom));
+  left: 50%;
+  width: min(40vw, 160px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: rgba(244, 239, 230, 0.14);
+  overflow: hidden;
+}
+.loader__bar i {
+  display: block;
+  height: 100%;
+  background: var(--amber-glow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Liquid-level progress line */
+.level {
+  position: fixed;
+  top: calc(var(--topbar-h) + 2rem);
+  bottom: 5.5rem;
+  right: max(8px, calc(var(--gutter) * 0.4));
+  z-index: 30;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.no-js .level {
+  display: none;
+}
+.level__fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 1px;
+  background: linear-gradient(to top, var(--amber), var(--amber-glow));
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.level__meniscus {
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: var(--amber-glow);
+  box-shadow: 0 0 8px 1px rgba(232, 166, 73, 0.6);
+  border-radius: 50%;
+}
+
+html.scroll-locked,
+html.scroll-locked body {
+  overflow: hidden;
 }
