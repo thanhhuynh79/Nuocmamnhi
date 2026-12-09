@@ -59,7 +59,8 @@
     "chipNoAdditive": "No additives",
     "degree": "40°N",
     "explainer": "Protein degree (°N) is the natural protein in fish sauce: the higher the number, the deeper the taste.",
-    "bottleAlt": "A glass bottle of amber fish sauce"
+    "bottleAlt": "A glass bottle of amber fish sauce",
+    "photoNote": "Illustrative photo · real bottle photo coming"
   },
   "c4": {
     "label": "04 — The pour",
@@ -201,7 +202,8 @@
     "priceNote": "Price on request.",
     "volume": "{n} ml",
     "bottles": "{n} bottles",
-    "choose": "Choose this"
+    "choose": "Choose this",
+    "photoPending": "Product photo coming soon"
   },
   "footer": {
     "concept": "Concept project by Quies Studio. Not a real product.",

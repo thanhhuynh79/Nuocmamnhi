@@ -15,6 +15,8 @@ export interface Photo {
 
 export const photos = {
   'barrel-house': { w: 683, h: 1024, title: 'IMG_6880', author: 'Peyman Zehtab Fard', license: 'CC BY 2.0', url: 'https://www.flickr.com/photos/36841771@N03/6867093467' },
+  'amber-bowl': { w: 1024, h: 768, title: 'Nuoc mam', author: 'star5112', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/24509941@N00/343232739' },
+  'barrel-row': { w: 500, h: 375, title: 'Fish sauce barrels', author: 'thomaswanhoff', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/51035727839@N01/3753742861' },
   'dipping-bowl': { w: 1024, h: 768, title: 'SANY1578 (set into the table photo)', author: 'JCHaywire', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/14179298@N00/237686557' },
   table: { w: 1024, h: 683, title: 'Homestay dinner, near Sapa', author: 'Jeremy Weate', license: 'CC BY 2.0', url: 'https://www.flickr.com/photos/73542590@N00/5311574561' },
   family: { w: 500, h: 333, title: 'Untitled (Tết at home)', author: 'fridaycafe', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/29298007@N00/2252334166' },

@@ -1,20 +1,17 @@
-import { $, svg } from '../engine/dom';
+import { $ } from '../engine/dom';
 import { env, motion } from '../engine/env';
 import { onLangChange, t } from '../engine/i18n';
 import { playCue, setAmbience } from '../engine/audio';
 import { gsap } from '../engine/scroll';
-import { BOTTLE, bottleMarkup } from './bottle-art';
-import { defs } from './table-art';
 import { type DishId, photoImg, photos, tableDishes } from '../content/photos';
 import type { Chapter } from './types';
 
 /**
- * C4 Rót → C5 Mâm cơm, one pinned stage (120 vh + 200 vh).
+ * C4 Rót → C5 Mâm cơm, one pinned stage (120 vh + 200 vh). Photographs only.
  *
- * The match cut: the chén never moves. During the pour the camera is close (scale K) and sees the bowl
- * from the side. Then one ripple grows past the rim to fill the frame while the camera lifts straight up:
- * the rim ellipse opens into a circle, the camera scale eases to 1, and the table is revealed inside the
- * growing ripple ring. The side-view bowl hands over to the top-down chén at the same size, same place.
+ * The match cut: a close-up of a real chén of nước mắm. The camera pulls back and the chén shrinks to its
+ * place in the middle of the family table, while the table opens around it in a widening ring. The same
+ * bowl is set into the table photo, so the hand-over is exact.
  *
  * Timeline units = viewport heights / 100 (total 3.2).
  */
@@ -22,7 +19,10 @@ const TOTAL = 3.2;
 const CUT = 1.0; // cut starts
 const CUT_END = 1.5;
 const HOTSPOTS_AT = 2.3;
-const K = 2.6; // close-up camera scale during the pour
+/** The bowl in the close-up photo ("dipping-bowl", 1024×768): centre and radius as fractions of its width. */
+const BOWL = { x: 375 / 1024, y: 405 / 768, r: 340 / 1024 };
+/** On the table the bowl is seen at an angle. */
+const TABLE_SQUASH = 0.8;
 
 /** Where the table photo sits in the frame, and where its chén lands on screen. */
 function layout(W: number, H: number) {
@@ -39,45 +39,26 @@ function layout(W: number, H: number) {
   const chenX = left + chen.x * pw;
   const chenY = top + chen.y * phh;
   const chenR = chen.r * pw;
-  // During the pour the camera sits a little right of centre (the headline is on the left).
-  const pour = portrait ? { x: 0, y: H * 0.06 } : { x: Math.min(W * 0.15, W / 2 - chenR * K * 1.6), y: H * 0.02 };
-  return { W, H, portrait, photo: { left, top, w: pw, h: phh }, chen: { x: chenX - W / 2, y: chenY - H / 2 }, chenR, pour };
+  // During the pour the bowl fills the frame, a little right of centre on desktop (headline on the left).
+  const closeR = portrait ? W * 0.62 : Math.min(H * 0.48, W * 0.3);
+  const pour = portrait ? { x: W / 2, y: H * 0.42 } : { x: W * 0.64, y: H * 0.5 };
+  return { W, H, portrait, photo: { left, top, w: pw, h: phh }, chenX, chenY, chenR, closeR, pour };
 }
 
 type Layout = ReturnType<typeof layout>;
 
-function sceneMarkup(L: Layout): string {
-  const { W, H, chenR: R } = L;
-  // Side-view bowl (pour). Rim at y=0, bowl body hangs below.
-  const side = `
-    <g class="p-bowl">
-      <g class="p-bodies">
-      <path d="M${-R} 0 C${-R} ${R * 0.9} ${-R * 0.45} ${R * 1.05} ${-R * 0.32} ${R * 1.05} L${R * 0.32} ${R * 1.05} C${R * 0.45} ${R * 1.05} ${R} ${R * 0.9} ${R} 0 Z" fill="url(#t-ceramic)"/>
-      <path d="M${-R * 0.92} ${R * 0.16} C${-R * 0.85} ${R * 0.42} ${R * 0.85} ${R * 0.42} ${R * 0.92} ${R * 0.16}" stroke="#2f4a6b" stroke-width="${R * 0.03}" fill="none" stroke-opacity="0.8"/>
-      <rect x="${-R * 0.32}" y="${R * 1.02}" width="${R * 0.64}" height="${R * 0.1}" fill="#cfc6b4"/>
-      </g>
-      <ellipse class="p-rim" rx="${R}" ry="${R * 0.26}" fill="#f4eee2" stroke="#2f4a6b" stroke-width="${R * 0.05}" stroke-opacity="0.85"/>
-      <ellipse class="p-inside" rx="${R * 0.9}" ry="${R * 0.21}" fill="#d9d0bf"/>
-      <ellipse class="p-liquid" rx="${R * 0.74}" ry="${R * 0.17}" fill="url(#t-amber)"/>
-      ${[0, 1, 2].map(() => `<ellipse class="p-ripple" rx="${R * 0.74}" ry="${R * 0.17}" fill="none" stroke="#ffd58a" stroke-width="${R * 0.02}" opacity="0"/>`).join('')}
-    </g>`;
-  const bottleScale = (R * 1.7) / BOTTLE.w;
-  return `
-<svg class="scene scene--pour" viewBox="${-W / 2} ${-H / 2} ${W} ${H}" aria-hidden="true" focusable="false">
-  <defs>${defs()}</defs>
-  <g class="cam">
-    <g class="cam-scale">
-      <rect class="guard" x="-4000" y="-4000" width="8000" height="8000" fill="none"/>
-      <ellipse class="p-ring" rx="0" ry="0" fill="none" stroke="#ffd58a" stroke-width="2" opacity="0"/>
-      ${side}
-      <g class="p-stream-wrap"><rect class="p-stream" x="${-R * 0.03}" y="${-R * 1.35}" width="${R * 0.06}" height="${R * 1.35}" fill="#d0821f"/></g>
-      <g class="p-bottle-pivot">
-        <rect class="guard" x="${-R * 6}" y="${-R * 6}" width="${R * 12}" height="${R * 12}" fill="none"/>
-        <g class="p-bottle" transform="scale(${bottleScale}) translate(${-BOTTLE.mouth.x} ${-BOTTLE.mouth.y})">${bottleMarkup({ id: 'c4b', level: 0.72, label: true })}</g>
-      </g>
-    </g>
-  </g>
-</svg>`;
+/** The close-up chén. Sized so that at scale 1 its bowl matches the chén on the table exactly. */
+function bowlMarkup(L: Layout): HTMLElement {
+  const wrap = document.createElement('div');
+  wrap.className = 'pt-bowl';
+  const iw = L.chenR / BOWL.r;
+  const ih = (iw * photos['dipping-bowl'].h) / photos['dipping-bowl'].w;
+  const left = L.chenX - BOWL.x * iw;
+  const top = L.chenY - BOWL.y * ih;
+  const cx = BOWL.x * iw;
+  const cy = BOWL.y * ih;
+  wrap.innerHTML = `<div class="pt-bowl__img" style="left:${left}px;top:${top}px;width:${iw}px;height:${ih}px;--cx:${cx}px;--cy:${cy}px;--r:${L.chenR}px">${photoImg('dipping-bowl', `${Math.round(L.closeR / BOWL.r)}px`)}<i class="pt-bowl__ripple"></i><i class="pt-bowl__ripple"></i><i class="pt-bowl__ripple"></i></div>`;
+  return wrap;
 }
 
 /** The table photograph (HTML, so it stays sharp and can be swapped by file drop). */
@@ -90,81 +71,48 @@ function photoMarkup(L: Layout): HTMLElement {
 
 function buildTimeline(
   tl: GSAPTimeline,
-  root: SVGSVGElement,
+  bowl: HTMLElement,
   photo: HTMLElement,
   L: Layout,
   copy: { c4: HTMLElement[]; c5top: HTMLElement[]; hint: HTMLElement | null; closing: HTMLElement | null; print: HTMLElement | null },
   grade: { cool: HTMLElement | null; warm: HTMLElement | null },
 ) {
-  const R = L.chenR;
-  const q = <T extends Element = SVGElement>(s: string) => $<T>(root, s);
-  const qa = (s: string) => [...root.querySelectorAll<SVGElement>(s)];
-  const cam = q('.cam');
-  const camScale = q('.cam-scale');
-  const pivot = q('.p-bottle-pivot');
-  const stream = q('.p-stream');
-  const liquid = q('.p-liquid');
-  const ripples = qa('.p-ripple');
-  const rim = q('.p-rim');
-  const inside = q('.p-inside');
-  const bodies = q('.p-bodies');
-  const ring = q('.p-ring');
-  const bowl = q('.p-bowl');
+  const bimg = $<HTMLElement>(bowl, '.pt-bowl__img');
+  const ripples = [...bowl.querySelectorAll<HTMLElement>('.pt-bowl__ripple')];
   const img = $<HTMLElement>(photo, '.pt-photo__img');
   const reach = Math.hypot(L.W, L.H) * 1.1;
-
-  // Pour geometry: the bottle pivots around its mouth, which hangs above and right of the bowl.
-  const mouth = { x: R * 0.05, y: -R * 1.35 };
-  gsap.set(cam, { x: L.pour.x, y: L.pour.y });
-  gsap.set(pivot, { x: mouth.x, y: mouth.y, rotation: 70, transformOrigin: '50% 50%' });
-  gsap.set(camScale, { scale: K, transformOrigin: '50% 50%' });
-  gsap.set(stream, { scaleY: 0, transformOrigin: '50% 0%' });
-  gsap.set(liquid, { scale: 0.25, transformOrigin: '50% 50%' });
-  const chenOnPhoto = { x: L.W / 2 + L.chen.x - L.photo.left, y: L.H / 2 + L.chen.y - L.photo.top };
+  const K = L.closeR / L.chenR;
+  const origin = `${BOWL.x * 100}% ${BOWL.y * 100}%`;
+  gsap.set(bimg, { transformOrigin: origin, x: L.pour.x - L.chenX, y: L.pour.y - L.chenY, scale: K * 0.92 });
+  const chenOnPhoto = { x: L.chenX - L.photo.left, y: L.chenY - L.photo.top };
   gsap.set(img, { scale: 1.12, transformOrigin: `${chenOnPhoto.x}px ${chenOnPhoto.y}px` });
 
-  // The photo is revealed through the ripple ring: the clip follows the ring in screen space.
+  // The table is revealed through a ring that opens from the chén, in screen space.
+  const ring = { rx: 0, ry: 0 };
   const sync = () => {
-    const k = Number(gsap.getProperty(camScale, 'scale')) || 1;
-    const cx = L.W / 2 + Number(gsap.getProperty(cam, 'x'));
-    const cy = L.H / 2 + Number(gsap.getProperty(cam, 'y'));
-    const rx = Number(ring.getAttribute('rx')) * k;
-    const ry = Number(ring.getAttribute('ry')) * k;
-    photo.style.clipPath = rx > 0 ? `ellipse(${rx.toFixed(1)}px ${ry.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)` : 'ellipse(0px 0px at 50% 50%)';
-    (photo.style as CSSStyleDeclaration & { webkitClipPath: string }).webkitClipPath = photo.style.clipPath;
+    const v = ring.rx > 0 ? `ellipse(${ring.rx.toFixed(1)}px ${ring.ry.toFixed(1)}px at ${L.chenX.toFixed(1)}px ${L.chenY.toFixed(1)}px)` : 'ellipse(0px 0px at 50% 50%)';
+    photo.style.clipPath = v;
+    photo.style.setProperty('-webkit-clip-path', v);
   };
   tl.eventCallback('onUpdate', sync);
 
+  // C4: the close-up. A slow push; drops land and ripple across the surface.
   tl.addLabel('pour', 0)
     .fromTo(copy.c4, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.12, stagger: 0.04, ease: 'enter' }, 0.02)
-    .fromTo(pivot, { y: mouth.y - R * 2.2, opacity: 0 }, { y: mouth.y, opacity: 1, duration: 0.18, ease: 'power2.out' }, 0)
-    .to(pivot, { rotation: 122, duration: 0.42, ease: 'power1.inOut' }, 0.08)
-    .to(stream, { scaleY: 1, duration: 0.06, ease: 'power2.in' }, 0.44)
-    .to(liquid, { scale: 1, duration: 0.42, ease: 'power1.out' }, 0.48);
+    .fromTo(bowl, { opacity: 0 }, { opacity: 1, duration: 0.16 }, 0)
+    .to(bimg, { scale: K, duration: CUT, ease: 'none' }, 0);
   ripples.forEach((r, i) => {
-    tl.fromTo(r, { scale: 0.15, opacity: 0.9, transformOrigin: '50% 50%' }, { scale: 1, opacity: 0, duration: 0.16, ease: 'enter' }, 0.52 + i * 0.13);
+    tl.fromTo(r, { scale: 0.1, opacity: 0.8 }, { scale: 1, opacity: 0, duration: 0.24, ease: 'enter' }, 0.3 + i * 0.16);
   });
-  // The stream lets go: its top falls to the surface.
-  tl.to(stream, { attr: { y: -R * 0.02, height: R * 0.02 }, duration: 0.07, ease: 'power2.in' }, 0.88)
-    .to(pivot, { rotation: 40, y: mouth.y - R * 3, opacity: 0, duration: 0.18, ease: 'power2.in' }, 0.9)
+  tl.call(() => { if (tl.scrollTrigger?.direction !== -1) playCue('plink'); }, undefined, 0.3)
     .to(copy.c4, { opacity: 0, y: -16, duration: 0.1, stagger: 0.02 }, 0.86);
 
-  // THE CUT. One ripple grows past the rim to fill the frame; the camera lifts to top-down and glides
-  // to where the chén sits on the real table. The photo opens inside the ring.
+  // THE CUT. The camera pulls back: the chén shrinks to its place on the table, which opens around it.
   const D = CUT_END - CUT;
   tl.addLabel('cut', CUT)
-    .set(ring, { opacity: 1 }, CUT)
-    .fromTo(ring, { attr: { rx: R * 0.74, ry: R * 0.17 } }, { attr: { rx: reach, ry: reach }, duration: D, ease: 'power2.in' }, CUT)
-    .to(ring, { opacity: 0, duration: 0.12 }, CUT_END - 0.1)
-    .to(camScale, { scale: 1, duration: D, ease: 'move' }, CUT)
-    .to(cam, { x: L.chen.x, y: L.chen.y, duration: D, ease: 'move' }, CUT)
-    .to(rim, { attr: { ry: R }, duration: D, ease: 'move' }, CUT)
-    .to(inside, { attr: { ry: R * 0.9 }, duration: D, ease: 'move' }, CUT)
-    .to(liquid, { attr: { ry: R * 0.74 }, duration: D, ease: 'move' }, CUT)
-    .to(bodies, { scaleY: 0.05, opacity: 0, transformOrigin: '50% 0%', duration: D * 0.7, ease: 'move' }, CUT)
-    // Hand over to the real chén on the table, then retire the drawn bowl.
-    .to(bowl, { opacity: 0, duration: 0.14 }, CUT_END - 0.1)
-    // The camera keeps settling onto the table.
+    .to(bimg, { x: 0, y: 0, scale: 1, scaleY: TABLE_SQUASH, duration: D, ease: 'move' }, CUT)
+    .fromTo(ring, { rx: L.chenR * 1.02, ry: L.chenR * TABLE_SQUASH }, { rx: reach, ry: reach, duration: D, ease: 'power2.in' }, CUT + 0.08)
+    .to(bowl, { opacity: 0, duration: 0.12 }, CUT_END - 0.06)
     .to(img, { scale: 1, duration: HOTSPOTS_AT - CUT, ease: 'power1.out' }, CUT);
   if (grade.cool) tl.fromTo(grade.cool, { opacity: 0 }, { opacity: 1, duration: 0.3 }, CUT + 0.2);
 
@@ -297,14 +245,8 @@ export const c45: Chapter = {
     };
 
     if (motion === 'static') {
-      // Reduced motion: still frames in reading order. Mid-pour for C4, the real table for C5.
-      const s4 = $(c4, '.chapter__stage');
-      const L4 = layout(s4.clientWidth || window.innerWidth, Math.min(s4.clientHeight || window.innerHeight, window.innerHeight));
-      const root = svg(sceneMarkup(L4));
-      s4.prepend(root);
-      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
-      buildTimeline(tl, root, document.createElement('div').appendChild(photoMarkup(L4)), L4, { c4: [], c5top: [], hint: null, closing: null, print: null }, { cool: null, warm: null });
-      tl.progress(0.7 / TOTAL);
+      // Reduced motion: still photographs in reading order. The chén for C4, the real table for C5.
+      $(c4, '.chapter__stage').innerHTML = `${photoImg('dipping-bowl', '100vw', 'still-photo')}<span class="photo-note label">${t('photo.illustrative')}</span>`;
       const s5 = $(c5, '.chapter__stage');
       s5.innerHTML = `${photoImg('table', '100vw', 'still-photo')}<span class="photo-note label">${t('photo.illustrative')}</span>`;
       c5.querySelector('.chapter__copy')!.append(print);
@@ -316,7 +258,7 @@ export const c45: Chapter = {
     frame.insertBefore(print, layer);
     const grade = { cool: frame.querySelector<HTMLElement>('.grade--cool'), warm: frame.querySelector<HTMLElement>('.grade--warm') };
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
-    let root: SVGSVGElement | null = null;
+    let bowl: HTMLElement | null = null;
     let photo: HTMLElement | null = null;
     let hotspots: { setActive: (on: boolean) => void } | null = null;
     let size = { w: 0, h: 0 };
@@ -328,13 +270,13 @@ export const c45: Chapter = {
       size = { w: W, h: H };
       const keep = tl.progress();
       tl.clear();
-      root?.remove();
+      bowl?.remove();
       photo?.remove();
       const L = layout(W, H);
       photo = photoMarkup(L);
-      root = svg(sceneMarkup(L));
-      stage.append(photo, root);
-      buildTimeline(tl, root, photo, L, copy, grade);
+      bowl = bowlMarkup(L);
+      stage.append(photo, bowl);
+      buildTimeline(tl, bowl, photo, L, copy, grade);
       hotspots = mountHotspots(layer, L, frame);
       tl.progress(keep);
       update(lastP);

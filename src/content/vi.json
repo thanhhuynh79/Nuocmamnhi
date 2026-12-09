@@ -59,7 +59,8 @@
     "chipNoAdditive": "Không phụ gia",
     "degree": "40°N",
     "explainer": "Độ đạm (°N) là lượng đạm tự nhiên có trong nước mắm: số càng cao, vị càng đậm.",
-    "bottleAlt": "Chai thủy tinh đựng nước mắm màu hổ phách"
+    "bottleAlt": "Chai thủy tinh đựng nước mắm màu hổ phách",
+    "photoNote": "Ảnh minh hoạ · ảnh chai thật đang cập nhật"
   },
   "c4": {
     "label": "04 — Rót",
@@ -201,7 +202,8 @@
     "priceNote": "Giá sẽ báo khi bạn liên hệ.",
     "volume": "{n} ml",
     "bottles": "{n} chai",
-    "choose": "Chọn sản phẩm này"
+    "choose": "Chọn sản phẩm này",
+    "photoPending": "Ảnh sản phẩm đang cập nhật"
   },
   "footer": {
     "concept": "Dự án ý tưởng của Quies Studio. Không phải sản phẩm thật.",

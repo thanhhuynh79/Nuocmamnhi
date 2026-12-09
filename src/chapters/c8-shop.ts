@@ -1,15 +1,15 @@
 import realAssets from 'virtual:real-assets';
 import { brand } from '../content/brand';
 import { products } from '../content/products';
-import { $, $$, svg } from '../engine/dom';
+import { $, $$ } from '../engine/dom';
 import { onLangChange, t } from '../engine/i18n';
 import { motion } from '../engine/env';
 import { gsap, ScrollTrigger, scrollToEl } from '../engine/scroll';
-import { bottleMarkup } from './bottle-art';
+import { photoImg } from '../content/photos';
 
 /**
- * C8 Đặt mua. Product art is drawn (the shared bottle) unless a real photo has been dropped into
- * public/assets/products/<id>.webp. The inquiry form never takes payment: with a contact email set it
+ * C8 Đặt mua. Product art is a real photo: the owner's product shot once dropped into
+ * public/assets/products/<id>.webp, an illustrative sauce photo until then. The inquiry form never takes payment: with a contact email set it
  * opens the visitor's mail app with the message prefilled; without one it says plainly that nothing was sent.
  */
 export function initShop(): void {
@@ -22,19 +22,12 @@ export function initShop(): void {
     if (!card || !art) continue;
     if (realAssets.includes(p.image)) {
       art.innerHTML = `<img src="${p.image}" alt="" width="900" height="1200" loading="lazy" decoding="async" />`;
-    } else if (p.bottles > 1) {
-      art.append(
-        svg(`<svg viewBox="0 0 520 600" focusable="false">
-          <rect x="20" y="380" width="480" height="200" fill="#3b2818"/><rect x="20" y="380" width="480" height="14" fill="#4a3322"/>
-          ${[0, 1, 2, 3].map((k) => `<rect x="20" y="${420 + k * 40}" width="480" height="2" fill="#2a1c11"/>`).join('')}
-          <g transform="translate(60 60) scale(0.74)">${bottleMarkup({ id: `shop-${p.id}-a`, level: 0.8, label: true, degree: p.degreeN })}</g>
-          <g transform="translate(262 60) scale(0.74)">${bottleMarkup({ id: `shop-${p.id}-b`, level: 0.8, label: true, degree: p.degreeN })}</g>
-          <rect x="20" y="470" width="480" height="110" fill="#3b2818"/><rect x="20" y="470" width="480" height="6" fill="#4a3322"/>
-          <text x="260" y="535" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="300" font-size="40" fill="#cbb48a">${brand.name}</text>
-        </svg>`),
-      );
     } else {
-      art.append(svg(`<svg viewBox="-60 -20 320 480" focusable="false">${bottleMarkup({ id: `shop-${p.id}`, level: p.id === 'everyday' ? 0.85 : 0.75, label: true, degree: p.degreeN })}</svg>`));
+      // No product photo yet: a real photo of the sauce, clearly marked, never a drawn bottle.
+      const id = ({ everyday: 'amber-bowl', 'first-press': 'dipping-bowl', gift: 'barrel-row' } as const)[p.id as 'everyday'] ?? 'amber-bowl';
+      art.innerHTML = `${photoImg(id, '(min-width: 900px) 30vw, 90vw')}<span class="product__pending label">${t('c8.photoPending')}</span>`;
+      art.querySelector('img')!.loading = 'lazy';
+      onLangChange(() => { art.querySelector('.product__pending')!.textContent = t('c8.photoPending'); });
     }
   }
 
