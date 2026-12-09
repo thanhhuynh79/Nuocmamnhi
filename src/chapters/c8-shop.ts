@@ -24,7 +24,7 @@ export function initShop(): void {
       art.innerHTML = `<img src="${p.image}" alt="" width="900" height="1200" loading="lazy" decoding="async" />`;
     } else {
       // No product photo yet: a real photo of the sauce, clearly marked, never a drawn bottle.
-      const id = ({ everyday: 'amber-bowl', 'first-press': 'dipping-bowl', gift: 'barrel-row' } as const)[p.id as 'everyday'] ?? 'amber-bowl';
+      const id = ({ everyday: 'nuoc-cham', 'first-press': 'nuoc-cham', gift: 'barrel-row' } as const)[p.id as 'everyday'] ?? 'nuoc-cham';
       art.innerHTML = `${photoImg(id, '(min-width: 900px) 30vw, 90vw')}<span class="product__pending label">${t('c8.photoPending')}</span>`;
       art.querySelector('img')!.loading = 'lazy';
       onLangChange(() => { art.querySelector('.product__pending')!.textContent = t('c8.photoPending'); });

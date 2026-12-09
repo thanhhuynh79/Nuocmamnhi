@@ -18,8 +18,6 @@ export const c3: Chapter = {
     const photo = $(section, '.c3-photo');
     const img = $<HTMLImageElement>(photo, 'img');
     if (realAssets.includes(BOTTLE_PHOTO)) {
-      img.removeAttribute('srcset');
-      img.src = BOTTLE_PHOTO;
       const note = section.querySelector<HTMLElement>('.photo-note');
       note?.setAttribute('data-i18n', 'c3.productNote');
       if (note) note.textContent = t('c3.productNote');

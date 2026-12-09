@@ -19,10 +19,10 @@ const TOTAL = 3.2;
 const CUT = 1.0; // cut starts
 const CUT_END = 1.5;
 const HOTSPOTS_AT = 2.3;
-/** The bowl in the close-up photo ("dipping-bowl", 1024×768): centre and radius as fractions of its width. */
-const BOWL = { x: 375 / 1024, y: 405 / 768, r: 340 / 1024 };
-/** On the table the bowl is seen at an angle. */
-const TABLE_SQUASH = 0.8;
+/** The sauce in the close-up photo ("nuoc-cham", 1024×686): centre, radius (x) and ry/rx of its ellipse. */
+const BOWL = { x: 541 / 1024, y: 350 / 686, r: 419 / 1024, k: 236 / 419 };
+/** On the table (scripts/composite-table.mjs): liquid radius 46, rim 55, ry/rx 0.65. */
+const TABLE = { liquid: 46 / 55, k: 0.65 };
 
 /** Where the table photo sits in the frame, and where its chén lands on screen. */
 function layout(W: number, H: number) {
@@ -51,13 +51,13 @@ type Layout = ReturnType<typeof layout>;
 function bowlMarkup(L: Layout): HTMLElement {
   const wrap = document.createElement('div');
   wrap.className = 'pt-bowl';
-  const iw = L.chenR / BOWL.r;
-  const ih = (iw * photos['dipping-bowl'].h) / photos['dipping-bowl'].w;
+  const iw = (L.chenR * TABLE.liquid) / BOWL.r;
+  const ih = (iw * photos['nuoc-cham'].h) / photos['nuoc-cham'].w;
   const left = L.chenX - BOWL.x * iw;
   const top = L.chenY - BOWL.y * ih;
   const cx = BOWL.x * iw;
   const cy = BOWL.y * ih;
-  wrap.innerHTML = `<div class="pt-bowl__img" style="left:${left}px;top:${top}px;width:${iw}px;height:${ih}px;--cx:${cx}px;--cy:${cy}px;--r:${L.chenR}px">${photoImg('dipping-bowl', `${Math.round(L.closeR / BOWL.r)}px`)}<i class="pt-bowl__ripple"></i><i class="pt-bowl__ripple"></i><i class="pt-bowl__ripple"></i></div>`;
+  wrap.innerHTML = `<div class="pt-bowl__img" style="left:${left}px;top:${top}px;width:${iw}px;height:${ih}px;--cx:${cx}px;--cy:${cy}px;--r:${L.chenR * TABLE.liquid}px">${photoImg('nuoc-cham', `${Math.round(L.closeR / BOWL.r)}px`)}<i class="pt-bowl__ripple"></i><i class="pt-bowl__ripple"></i></div>`;
   return wrap;
 }
 
@@ -81,7 +81,10 @@ function buildTimeline(
   const ripples = [...bowl.querySelectorAll<HTMLElement>('.pt-bowl__ripple')];
   const img = $<HTMLElement>(photo, '.pt-photo__img');
   const reach = Math.hypot(L.W, L.H) * 1.1;
-  const K = L.closeR / L.chenR;
+  const liquidR = L.chenR * TABLE.liquid;
+  const K = L.closeR / liquidR;
+  // Cropped to the rim from the start: a clean white chén on the dark stage, no photo edges.
+  const crop = { rx: liquidR * 1.14, ry: liquidR * 1.2 * BOWL.k }; // the source photo clips the right rim at 1.18
   const origin = `${BOWL.x * 100}% ${BOWL.y * 100}%`;
   gsap.set(bimg, { transformOrigin: origin, x: L.pour.x - L.chenX, y: L.pour.y - L.chenY, scale: K * 0.92 });
   const chenOnPhoto = { x: L.chenX - L.photo.left, y: L.chenY - L.photo.top };
@@ -93,6 +96,10 @@ function buildTimeline(
     const v = ring.rx > 0 ? `ellipse(${ring.rx.toFixed(1)}px ${ring.ry.toFixed(1)}px at ${L.chenX.toFixed(1)}px ${L.chenY.toFixed(1)}px)` : 'ellipse(0px 0px at 50% 50%)';
     photo.style.clipPath = v;
     photo.style.setProperty('-webkit-clip-path', v);
+    // The close-up is cropped down to the chén (rim included) as the camera pulls back.
+    const c = `ellipse(${crop.rx.toFixed(1)}px ${crop.ry.toFixed(1)}px at ${BOWL.x * 100}% ${BOWL.y * 100}%)`;
+    bimg.style.clipPath = c;
+    bimg.style.setProperty('-webkit-clip-path', c);
   };
   tl.eventCallback('onUpdate', sync);
 
@@ -110,8 +117,8 @@ function buildTimeline(
   // THE CUT. The camera pulls back: the chén shrinks to its place on the table, which opens around it.
   const D = CUT_END - CUT;
   tl.addLabel('cut', CUT)
-    .to(bimg, { x: 0, y: 0, scale: 1, scaleY: TABLE_SQUASH, duration: D, ease: 'move' }, CUT)
-    .fromTo(ring, { rx: L.chenR * 1.02, ry: L.chenR * TABLE_SQUASH }, { rx: reach, ry: reach, duration: D, ease: 'power2.in' }, CUT + 0.08)
+    .to(bimg, { x: 0, y: 0, scale: 1, scaleY: TABLE.k / BOWL.k, duration: D, ease: 'move' }, CUT)
+    .fromTo(ring, { rx: L.chenR * 1.02, ry: L.chenR * TABLE.k }, { rx: reach, ry: reach, duration: D, ease: 'power2.in' }, CUT + 0.08)
     .to(bowl, { opacity: 0, duration: 0.12 }, CUT_END - 0.06)
     .to(img, { scale: 1, duration: HOTSPOTS_AT - CUT, ease: 'power1.out' }, CUT);
   if (grade.cool) tl.fromTo(grade.cool, { opacity: 0 }, { opacity: 1, duration: 0.3 }, CUT + 0.2);
@@ -246,7 +253,7 @@ export const c45: Chapter = {
 
     if (motion === 'static') {
       // Reduced motion: still photographs in reading order. The chén for C4, the real table for C5.
-      $(c4, '.chapter__stage').innerHTML = `${photoImg('dipping-bowl', '100vw', 'still-photo')}<span class="photo-note label">${t('photo.illustrative')}</span>`;
+      $(c4, '.chapter__stage').innerHTML = `${photoImg('nuoc-cham', '100vw', 'still-photo')}<span class="photo-note label">${t('photo.illustrative')}</span>`;
       const s5 = $(c5, '.chapter__stage');
       s5.innerHTML = `${photoImg('table', '100vw', 'still-photo')}<span class="photo-note label">${t('photo.illustrative')}</span>`;
       c5.querySelector('.chapter__copy')!.append(print);

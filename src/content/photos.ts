@@ -15,9 +15,8 @@ export interface Photo {
 
 export const photos = {
   'barrel-house': { w: 683, h: 1024, title: 'IMG_6880', author: 'Peyman Zehtab Fard', license: 'CC BY 2.0', url: 'https://www.flickr.com/photos/36841771@N03/6867093467' },
-  'amber-bowl': { w: 1024, h: 768, title: 'Nuoc mam', author: 'star5112', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/24509941@N00/343232739' },
   'barrel-row': { w: 500, h: 375, title: 'Fish sauce barrels', author: 'thomaswanhoff', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/51035727839@N01/3753742861' },
-  'dipping-bowl': { w: 1024, h: 768, title: 'SANY1578 (set into the table photo)', author: 'JCHaywire', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/14179298@N00/237686557' },
+  'nuoc-cham': { w: 1024, h: 686, title: 'Nuoc Cham dipping sauce - Thanh Tam (also set into the table photo)', author: 'avlxyz', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/10559879@N00/4906952009' },
   table: { w: 1024, h: 683, title: 'Homestay dinner, near Sapa', author: 'Jeremy Weate', license: 'CC BY 2.0', url: 'https://www.flickr.com/photos/73542590@N00/5311574561' },
   family: { w: 500, h: 333, title: 'Untitled (Tết at home)', author: 'fridaycafe', license: 'CC BY-SA 2.0', url: 'https://www.flickr.com/photos/29298007@N00/2252334166' },
   harbour: { w: 1024, h: 576, title: 'Fishing village in Vietnam', author: '-JvL-', license: 'CC BY 2.0', url: 'https://www.flickr.com/photos/32051524@N08/10297017876' },
@@ -47,7 +46,7 @@ export function photoImg(id: PhotoId, sizes = '100vw', cls = ''): string {
 /** Dishes on the table photo, in photo fractions (0–1). The chén is where the pour lands. */
 export type DishId = 'chen' | 'kho' | 'trung' | 'dauque' | 'bapcai' | 'dauhu' | 'com';
 export const tableDishes: { id: DishId; x: number; y: number; r: number }[] = [
-  { id: 'chen', x: 0.311, y: 0.512, r: 0.053 },
+  { id: 'chen', x: 0.311, y: 0.512, r: 0.0537 },
   { id: 'kho', x: 0.688, y: 0.476, r: 0.07 },
   { id: 'trung', x: 0.691, y: 0.392, r: 0.05 },
   { id: 'dauque', x: 0.2, y: 0.545, r: 0.055 },
