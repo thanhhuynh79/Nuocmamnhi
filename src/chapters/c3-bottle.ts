@@ -1,6 +1,7 @@
 import realAssets from 'virtual:real-assets';
 import { $ } from '../engine/dom';
 import { gsap } from '../engine/scroll';
+import { t } from '../engine/i18n';
 import type { Chapter } from './types';
 
 /**
@@ -19,7 +20,9 @@ export const c3: Chapter = {
     if (realAssets.includes(BOTTLE_PHOTO)) {
       img.removeAttribute('srcset');
       img.src = BOTTLE_PHOTO;
-      section.querySelector('.c3 .photo-note')?.remove();
+      const note = section.querySelector<HTMLElement>('.photo-note');
+      note?.setAttribute('data-i18n', 'c3.productNote');
+      if (note) note.textContent = t('c3.productNote');
       photo.classList.add('is-product');
     }
     const [label, title, chips, explainer] = ['.label', '.display', '.chips', '.sub'].map((s) => $(section, `.chapter__copy > ${s}`));

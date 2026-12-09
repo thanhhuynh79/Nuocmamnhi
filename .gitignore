@@ -5,3 +5,4 @@ dist
 .wrangler
 shots/
 public/assets/seq/_demo/
+dist-artifact/

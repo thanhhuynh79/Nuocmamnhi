@@ -1106,3 +1106,31 @@ img.still-photo {
 .motion-static .c3-photo img {
   transform: none;
 }
+/* C3 with the product shot: a light studio panel, the bottle whole. */
+.c3-photo.is-product {
+  background: #efeeea;
+}
+.c3-photo.is-product img {
+  object-fit: contain;
+  object-position: 50% 20%;
+  filter: none;
+}
+.c3-photo.is-product::after {
+  background: linear-gradient(to top, rgba(20, 17, 15, 0.95), rgba(20, 17, 15, 0.6) 35%, transparent 60%);
+}
+@media (min-aspect-ratio: 1/1) {
+  .c3-photo.is-product {
+    left: 58%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .c3-photo.is-product img {
+    object-position: 50% 50%;
+  }
+  .c3-photo.is-product::after {
+    background: none;
+  }
+}
+.product__art img[src*='/products/'] {
+  background: #efeeea;
+}
