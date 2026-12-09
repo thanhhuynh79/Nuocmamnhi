@@ -7,6 +7,10 @@ import './styles/chapters.css';
 import { c1 } from './chapters/c1-barrel';
 import { c2 } from './chapters/c2-drop';
 import { c3 } from './chapters/c3-bottle';
+import { c45 } from './chapters/c45-pour-table';
+import { c6 } from './chapters/c6-village';
+import { c7 } from './chapters/c7-process';
+import { initShop } from './chapters/c8-shop';
 import { initAudio, setAmbience, type Ambience } from './engine/audio';
 import { mountChapters } from './engine/chapters';
 import { markEnv } from './engine/env';
@@ -16,7 +20,7 @@ import { initProgressLine } from './engine/progress-line';
 import { gsap, initScroll, ScrollTrigger } from './engine/scroll';
 import { initUI } from './engine/ui';
 
-const chapters = [c1, c2, c3];
+const chapters = [c1, c2, c3, c45, c6, c7];
 
 async function boot(): Promise<void> {
   markEnv();
@@ -33,9 +37,10 @@ async function boot(): Promise<void> {
   ]);
 
   mountChapters(chapters);
+  initShop();
   initProgressLine();
   initPersistentCta();
-  initAmbience({ c1: 'room', c5: 'murmur' });
+  initAmbience({ c1: 'room' }); // C5's murmur is driven by the table timeline
   // Fonts and pins can shift layout: measure once everything is in place.
   ScrollTrigger.refresh();
 }

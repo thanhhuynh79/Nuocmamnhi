@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import vi from './src/content/vi.json';
 import { brand } from './src/content/brand';
 import { seqManifest } from './scripts/seq-manifest-plugin';
+import { products } from './src/content/products';
 import { escapeHtml, lookup, parseAttrSpec, type Dict } from './src/engine/i18n-core';
 
 /**
@@ -22,6 +23,20 @@ function i18nHtml(): Plugin {
       handler(html) {
         // 0. Absolute site URL for canonical, hreflang and OG.
         html = html.replace(/%SITE%/g, brand.siteUrl.replace(/\/$/, ''));
+        // Products (cards and form options) from products.ts, so they exist without JS.
+        html = html.replace('<!-- products: generated at build time from src/content/products.ts -->', products
+          .map((p) => {
+            const meta = `${p.degreeN ? `${p.degreeN}°N · ` : ''}${p.bottles > 1 ? `${p.bottles} × ` : ''}${p.volumeMl} ml`;
+            return `<li class="product" data-product="${p.id}">
+                <div class="product__art" aria-hidden="true"></div>
+                <h3 class="product__name" data-i18n="c8.products.${p.id}.name"></h3>
+                <p class="product__desc" data-i18n="c8.products.${p.id}.desc"></p>
+                <p class="product__meta num"><span class="visually-hidden" data-i18n="c8.degreeLabel"></span> ${meta}</p>
+                <a class="product__choose" href="#order" data-product-choose="${p.id}" data-i18n="c8.choose"></a>
+              </li>`;
+          })
+          .join('\n              '));
+        html = html.replace('<!-- product options: generated at build time -->', products.map((p) => `<option value="${p.id}" data-i18n="c8.products.${p.id}.name"></option>`).join(''));
         // 1. Attributes.
         html = html.replace(/<([a-zA-Z][\w-]*)\b([^>]*?)\sdata-i18n-attr="([^"]+)"([^>]*)>/g, (_m, tag, pre, spec, post) => {
           const selfClose = /\/\s*$/.test(post);

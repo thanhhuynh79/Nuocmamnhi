@@ -10,3 +10,8 @@ declare module 'virtual:audio-manifest' {
   const files: Record<string, string>;
   export default files;
 }
+
+declare module 'virtual:real-assets' {
+  const paths: string[];
+  export default paths;
+}

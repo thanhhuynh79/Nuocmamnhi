@@ -14,9 +14,9 @@ export function mountChapters(chapters: Chapter[]): void {
     if (!section) continue;
     const track = (ch.pinTarget && document.querySelector<HTMLElement>(ch.pinTarget)) || section;
 
-    if (motion === 'full' && ch.pinVh > 0) {
+    if (motion === 'full' && (ch.pinVh > 0 || ch.pinPx)) {
       track.classList.add('is-pinned');
-      const setPin = () => track.style.setProperty('--pin', `${Math.round(vhToPx(ch.pinVh))}px`);
+      const setPin = () => track.style.setProperty('--pin', `${Math.round(ch.pinPx ? ch.pinPx() : vhToPx(ch.pinVh))}px`);
       setPin();
       ScrollTrigger.addEventListener('refreshInit', setPin);
     }
@@ -45,7 +45,7 @@ export function mountChapters(chapters: Chapter[]): void {
 
 function wire(track: HTMLElement, ch: Chapter, scene: ChapterScene): void {
   scene.timeline?.pause(0);
-  if (ch.pinVh > 0) {
+  if (ch.pinVh > 0 || ch.pinPx) {
     const st = ScrollTrigger.create({
       trigger: track,
       start: 'top top',

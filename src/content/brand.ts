@@ -14,6 +14,8 @@ export const brand = {
   geo: { lat: 12.2017, lng: 109.2093 },
   siteUrl: 'https://nhi.quies.studio', // placeholder domain, set before deploy
   contactEmail: '', // TODO(owner): inquiry email, section 11 item 5
+  /** Social links for the footer, e.g. { label: 'Instagram', url: 'https://…' }. Empty = hidden. */
+  social: [] as { label: string; url: string }[],
   /** Index into content `tagline.options`. 0 = default approved for first review. */
   taglineIndex: 0,
 } as const;

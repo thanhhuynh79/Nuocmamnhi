@@ -115,58 +115,73 @@
         </div>
       </section>
 
-      <!-- C4 Rót -->
-      <section id="c4" class="chapter c4" aria-labelledby="c4-title">
-        <div class="chapter__frame">
-        <div class="chapter__stage" aria-hidden="true"><div class="ph ph--pour"></div></div>
-        <div class="chapter__copy grid">
-          <p class="label" data-i18n="c4.label"></p>
-          <h2 id="c4-title" class="display" data-i18n="c4.title"></h2>
-          <p class="sub" data-i18n="c4.sub"></p>
-        </div>
-        </div>
-      </section>
+      <!-- C4 + C5 share one pinned stage: the pour match-cuts into the table without the bowl moving. -->
+      <div class="pour-table">
+        <div class="pour-table__frame">
+          <div class="pour-table__stage" aria-hidden="true"></div>
+          <div class="grade grade--cool" aria-hidden="true"></div>
+          <div class="grade grade--warm" aria-hidden="true"></div>
+          <!-- C4 Rót -->
+          <section id="c4" class="chapter c4" aria-labelledby="c4-title">
+            <div class="chapter__frame">
+            <div class="chapter__stage" aria-hidden="true"><div class="ph ph--pour"></div></div>
+            <div class="chapter__copy grid">
+              <p class="label" data-i18n="c4.label"></p>
+              <h2 id="c4-title" class="display" data-i18n="c4.title"></h2>
+              <p class="sub" data-i18n="c4.sub"></p>
+            </div>
+            </div>
+          </section>
 
-      <!-- C5 Mâm cơm -->
-      <section id="c5" class="chapter c5" aria-labelledby="c5-title">
-        <div class="chapter__frame">
-        <div class="chapter__stage" aria-hidden="true"><div class="ph ph--table"></div></div>
-        <div class="chapter__copy grid">
-          <p class="label" data-i18n="c5.label"></p>
-          <h2 id="c5-title" class="display" data-i18n="c5.title"></h2>
-          <ul class="dishes">
-            <li><h3 data-i18n="c5.dishes.chen.name"></h3><p data-i18n="c5.dishes.chen.how"></p></li>
-            <li><h3 data-i18n="c5.dishes.cakho.name"></h3><p data-i18n="c5.dishes.cakho.memory"></p></li>
-            <li><h3 data-i18n="c5.dishes.canhchua.name"></h3><p data-i18n="c5.dishes.canhchua.memory"></p></li>
-            <li><h3 data-i18n="c5.dishes.raumuong.name"></h3><p data-i18n="c5.dishes.raumuong.memory"></p></li>
-            <li><h3 data-i18n="c5.dishes.trung.name"></h3><p data-i18n="c5.dishes.trung.memory"></p></li>
-            <li><h3 data-i18n="c5.dishes.dualeo.name"></h3><p data-i18n="c5.dishes.dualeo.memory"></p></li>
-            <li><h3 data-i18n="c5.dishes.com.name"></h3><p data-i18n="c5.dishes.com.memory"></p></li>
-          </ul>
-          <p class="display display--small" data-i18n="c5.closing"></p>
+          <!-- C5 Mâm cơm -->
+          <section id="c5" class="chapter c5" aria-labelledby="c5-title">
+            <div class="chapter__frame">
+            <div class="chapter__stage" aria-hidden="true"><div class="ph ph--table"></div></div>
+            <div class="chapter__copy grid">
+              <p class="label" data-i18n="c5.label"></p>
+              <h2 id="c5-title" class="display" data-i18n="c5.title"></h2>
+              <ul class="dishes">
+                <li><h3 data-i18n="c5.dishes.chen.name"></h3><p data-i18n="c5.dishes.chen.how"></p></li>
+                <li><h3 data-i18n="c5.dishes.cakho.name"></h3><p data-i18n="c5.dishes.cakho.memory"></p></li>
+                <li><h3 data-i18n="c5.dishes.canhchua.name"></h3><p data-i18n="c5.dishes.canhchua.memory"></p></li>
+                <li><h3 data-i18n="c5.dishes.raumuong.name"></h3><p data-i18n="c5.dishes.raumuong.memory"></p></li>
+                <li><h3 data-i18n="c5.dishes.trung.name"></h3><p data-i18n="c5.dishes.trung.memory"></p></li>
+                <li><h3 data-i18n="c5.dishes.dualeo.name"></h3><p data-i18n="c5.dishes.dualeo.memory"></p></li>
+                <li><h3 data-i18n="c5.dishes.com.name"></h3><p data-i18n="c5.dishes.com.memory"></p></li>
+              </ul>
+              <p class="c5-hint label" data-i18n="c5.hint"></p>
+              <p class="c5-closing display display--small" data-i18n="c5.closing"></p>
+            </div>
+            </div>
+          </section>
+          <div class="hotspots" data-i18n-attr="aria-label:c5.hint" role="group"></div>
         </div>
-        </div>
-      </section>
+      </div>
 
       <!-- C6 Làng chài Cửa Bé -->
       <section id="c6" class="chapter c6" aria-labelledby="c6-title">
-        <div class="chapter__frame">
-        <div class="chapter__copy grid">
-          <p class="label" data-i18n="c6.label"></p>
-          <h2 id="c6-title" class="display" data-i18n="c6.title"></h2>
-          <figure class="founder">
-            <blockquote data-i18n="c6.founder"></blockquote>
-            <figcaption data-i18n="c6.founderSign"></figcaption>
-          </figure>
-          <p class="sub" data-i18n="c6.honesty"></p>
-          <p class="pin"><span class="pin__dot" aria-hidden="true"></span><span data-i18n="c6.pin"></span></p>
+        <div class="c6-track">
+          <div class="chapter__frame">
+            <div class="chapter__stage" aria-hidden="true"><div class="ph ph--village"></div></div>
+            <div class="chapter__copy grid">
+              <p class="label" data-i18n="c6.label"></p>
+              <h2 id="c6-title" class="display" data-i18n="c6.title"></h2>
+              <figure class="founder">
+                <blockquote data-i18n="c6.founder"></blockquote>
+                <figcaption data-i18n="c6.founderSign"></figcaption>
+              </figure>
+              <p class="sub" data-i18n="c6.honesty"></p>
+              <p class="pin"><span class="pin__dot" aria-hidden="true"></span><span data-i18n="c6.pin"></span><span class="pin__geo num" aria-hidden="true">12.20° N · 109.21° E</span></p>
+            </div>
+          </div>
         </div>
         <div class="photos grid">
-          <img src="/assets/photos/cuabe/01.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.01" />
-          <img src="/assets/photos/cuabe/02.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.02" />
-          <img src="/assets/photos/cuabe/03.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.03" />
-          <img src="/assets/photos/cuabe/04.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.04" />
-        </div>
+          <figure class="photo photo--01"><img src="/assets/photos/cuabe/01.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.01" /><figcaption data-i18n="c6.photos.01"></figcaption></figure>
+          <figure class="photo photo--02"><img src="/assets/photos/cuabe/02.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.02" /><figcaption data-i18n="c6.photos.02"></figcaption></figure>
+          <figure class="photo photo--03"><img src="/assets/photos/cuabe/03.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.03" /><figcaption data-i18n="c6.photos.03"></figcaption></figure>
+          <figure class="photo photo--04"><img src="/assets/photos/cuabe/04.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.04" /><figcaption data-i18n="c6.photos.04"></figcaption></figure>
+          <figure class="photo photo--05"><img src="/assets/photos/cuabe/05.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.05" /><figcaption data-i18n="c6.photos.05"></figcaption></figure>
+          <figure class="photo photo--06"><img src="/assets/photos/cuabe/06.webp" width="1600" height="1067" loading="lazy" decoding="async" data-i18n-attr="alt:c6.photos.06" /><figcaption data-i18n="c6.photos.06"></figcaption></figure>
         </div>
       </section>
 
@@ -190,15 +205,55 @@
       <!-- C8 Đặt mua -->
       <section id="c8" class="chapter c8" aria-labelledby="c8-title">
         <div class="chapter__frame">
-        <div class="chapter__copy grid">
-          <p class="label" data-i18n="c8.label"></p>
-          <h2 id="c8-title" class="display" data-i18n="c8.title"></h2>
-          <p class="sub" data-i18n="c8.sub"></p>
-          <p class="actions">
-            <a class="btn btn--primary" href="#order" data-i18n="c8.order"></a>
-            <a class="btn" href="#order" data-i18n="c8.gift"></a>
-          </p>
-        </div>
+          <div class="chapter__copy grid">
+            <p class="label" data-i18n="c8.label"></p>
+            <h2 id="c8-title" class="display" data-i18n="c8.title"></h2>
+            <p class="sub" data-i18n="c8.sub"></p>
+            <ul class="products">
+              <!-- products: generated at build time from src/content/products.ts -->
+            </ul>
+            <p class="actions">
+              <a class="btn btn--primary" href="#order" data-mode="order" data-i18n="c8.order"></a>
+              <a class="btn" href="#order" data-mode="gift" data-i18n="c8.gift"></a>
+            </p>
+            <form id="order" class="order-form" novalidate data-i18n-attr="aria-label:c8.form.title">
+              <h3 class="order-form__title display display--small" data-i18n="c8.form.title"></h3>
+              <fieldset class="order-form__mode">
+                <legend class="label" data-i18n="c8.form.modeLabel"></legend>
+                <label><input type="radio" name="mode" value="order" checked /> <span data-i18n="c8.form.orderMode"></span></label>
+                <label><input type="radio" name="mode" value="gift" /> <span data-i18n="c8.form.giftMode"></span></label>
+              </fieldset>
+              <div class="field">
+                <label for="f-name" data-i18n="c8.form.name"></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+                <p class="field__error" id="f-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="f-email" data-i18n="c8.form.email"></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" />
+                <p class="field__error" id="f-email-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="f-product" data-i18n="c8.form.product"></label>
+                <select id="f-product" name="product">
+                  <!-- product options: generated at build time -->
+                </select>
+              </div>
+              <div class="field field--gift" hidden>
+                <label for="f-gift" data-i18n="c8.form.giftTo"></label>
+                <input id="f-gift" name="giftTo" type="text" />
+              </div>
+              <div class="field field--wide">
+                <label for="f-message" data-i18n="c8.form.message"></label>
+                <textarea id="f-message" name="message" rows="4"></textarea>
+              </div>
+              <div class="order-form__foot">
+                <button class="btn btn--primary" type="submit" data-i18n="c8.form.submit"></button>
+                <p class="order-form__note" data-i18n="c8.form.note"></p>
+              </div>
+              <p class="order-form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
       </section>
     </main>
@@ -207,6 +262,7 @@
       <p class="footer__tagline display display--small" data-i18n="tagline.current"></p>
       <p class="footer__concept" data-i18n="footer.concept"></p>
       <p class="footer__credits" data-i18n="footer.credits"></p>
+      <p class="footer__lang"><button class="ui-btn footer__lang-btn" type="button" data-action="lang" data-i18n="footer.lang"></button></p>
     </footer>
   </body>
 </html>

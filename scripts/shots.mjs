@@ -82,13 +82,17 @@ try {
     // One or two frames per chapter: inside pins at 35% and 92%, else at the section top.
     const positions = await page.evaluate(() => {
       const out = [];
+      const seen = new Set();
       for (const id of ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']) {
         const sec = document.getElementById(id);
         const sp = sec.closest('.is-pinned');
+        if (sp && seen.has(sp)) continue;
         if (sp) {
+          seen.add(sp);
           const top = sp.getBoundingClientRect().top + scrollY;
           const len = sp.offsetHeight - innerHeight;
-          out.push([`${id}-35`, Math.round(top + len * 0.35)], [`${id}-92`, Math.round(top + len * 0.92)]);
+          const at = sp.classList.contains('pour-table') ? [0.12, 0.22, 0.3, 0.36, 0.42, 0.55, 0.8, 0.98] : [0.35, 0.92];
+          for (const f of at) out.push([`${id}-${Math.round(f * 100)}`, Math.round(top + len * f)]);
         } else {
           out.push([id, Math.round(sec.getBoundingClientRect().top + scrollY)]);
         }

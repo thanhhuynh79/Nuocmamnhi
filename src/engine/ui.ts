@@ -3,10 +3,11 @@ import { getPref, setPref } from './storage';
 
 /** Top bar controls: language, sound toggle (state only until M5), menu. */
 export function initUI(): void {
-  const langBtn = document.querySelector<HTMLButtonElement>('[data-action="lang"]');
-  langBtn?.addEventListener('click', () => {
-    void setLang(lang() === 'vi' ? 'en' : 'vi');
-  });
+  document.querySelectorAll<HTMLButtonElement>('[data-action="lang"]').forEach((b) =>
+    b.addEventListener('click', () => {
+      void setLang(lang() === 'vi' ? 'en' : 'vi');
+    }),
+  );
 
   // Sound: off by default, persisted safely. Audio loads only after a user gesture (M5).
   const soundBtn = document.querySelector<HTMLButtonElement>('[data-action="sound"]');

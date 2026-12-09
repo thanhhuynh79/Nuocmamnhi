@@ -73,14 +73,43 @@
     "hint": "Tap each dish",
     "close": "Close",
     "dishes": {
-      "chen": { "name": "The bowl of fish sauce", "memory": "In the middle, within everyone's reach.", "how": "Basic dipping sauce: fish sauce, sugar, lime, warm water, garlic and chilli, adjusted until it tastes right." },
-      "cakho": { "name": "Cá kho tộ, caramelised fish in clay", "memory": "A clay pot simmering since the afternoon, the whole lane can smell it.", "how": "Fish sauce goes in at the start to soak in, and a little at the end for aroma." },
-      "canhchua": { "name": "Canh chua, sour soup", "memory": "Sour tamarind, sweet fish, cool on a hot day.", "how": "Season with fish sauce once the heat is off to keep the aroma." },
-      "raumuong": { "name": "Boiled morning glory", "memory": "The cheapest dish on the table, and the first to go.", "how": "Dip it straight into the garlic and chilli fish sauce." },
-      "trung": { "name": "Fried egg", "memory": "What mum made when someone came home late.", "how": "A few drops of fish sauce beaten into the egg, instead of salt." },
-      "dualeo": { "name": "Cucumber", "memory": "Crisp and cool, to balance the richness.", "how": "Nothing needed. Or a light dip." },
-      "com": { "name": "Rice", "memory": "A bowl for everyone, and one kept for whoever is late.", "how": "A spoon of fish sauce over hot rice. Once, that was a meal." }
-    }
+      "chen": {
+        "name": "The bowl of fish sauce",
+        "memory": "In the middle, within everyone's reach.",
+        "how": "Basic dipping sauce: fish sauce, sugar, lime, warm water, garlic and chilli, adjusted until it tastes right."
+      },
+      "cakho": {
+        "name": "Cá kho tộ, caramelised fish in clay",
+        "memory": "A clay pot simmering since the afternoon, the whole lane can smell it.",
+        "how": "Fish sauce goes in at the start to soak in, and a little at the end for aroma."
+      },
+      "canhchua": {
+        "name": "Canh chua, sour soup",
+        "memory": "Sour tamarind, sweet fish, cool on a hot day.",
+        "how": "Season with fish sauce once the heat is off to keep the aroma."
+      },
+      "raumuong": {
+        "name": "Boiled morning glory",
+        "memory": "The cheapest dish on the table, and the first to go.",
+        "how": "Dip it straight into the garlic and chilli fish sauce."
+      },
+      "trung": {
+        "name": "Fried egg",
+        "memory": "What mum made when someone came home late.",
+        "how": "A few drops of fish sauce beaten into the egg, instead of salt."
+      },
+      "dualeo": {
+        "name": "Cucumber",
+        "memory": "Crisp and cool, to balance the richness.",
+        "how": "Nothing needed. Or a light dip."
+      },
+      "com": {
+        "name": "Rice",
+        "memory": "A bowl for everyone, and one kept for whoever is late.",
+        "how": "A spoon of fish sauce over hot rice. Once, that was a meal."
+      }
+    },
+    "howLabel": "With fish sauce"
   },
   "c6": {
     "label": "06 — Cửa Bé village",
@@ -106,11 +135,26 @@
     "label": "07 — From sea to bottle",
     "title": "From sea to bottle.",
     "steps": [
-      { "title": "Catching anchovies", "text": "Anchovies caught off Nha Trang and brought ashore fresh." },
-      { "title": "Mixing with salt", "text": "Fish mixed with coarse salt, usually three parts fish to one part salt." },
-      { "title": "Fermenting", "text": "Aged in wooden barrels for about 11 to 15 months, depending on the barrel house." },
-      { "title": "Drawing the first press", "text": "The tap at the base is opened and the first extraction is drawn." },
-      { "title": "Bottling", "text": "Settled, filtered, and bottled in glass." }
+      {
+        "title": "Catching anchovies",
+        "text": "Anchovies caught off Nha Trang and brought ashore fresh."
+      },
+      {
+        "title": "Mixing with salt",
+        "text": "Fish mixed with coarse salt, usually three parts fish to one part salt."
+      },
+      {
+        "title": "Fermenting",
+        "text": "Aged in wooden barrels for about 11 to 15 months, depending on the barrel house."
+      },
+      {
+        "title": "Drawing the first press",
+        "text": "The tap at the base is opened and the first extraction is drawn."
+      },
+      {
+        "title": "Bottling",
+        "text": "Settled, filtered, and bottled in glass."
+      }
     ]
   },
   "c8": {
@@ -121,9 +165,18 @@
     "gift": "Send as a gift",
     "degreeLabel": "Protein degree",
     "products": {
-      "everyday": { "name": "{brand} Everyday", "desc": "For the everyday family meal." },
-      "first-press": { "name": "{brand} First Drop", "desc": "The first extraction, nước mắm nhĩ." },
-      "gift": { "name": "The Gathering Box", "desc": "Two bottles of First Drop in a wooden box." }
+      "everyday": {
+        "name": "{brand} Everyday",
+        "desc": "For the everyday family meal."
+      },
+      "first-press": {
+        "name": "{brand} First Drop",
+        "desc": "The first extraction, nước mắm nhĩ."
+      },
+      "gift": {
+        "name": "The Gathering Box",
+        "desc": "Two bottles of First Drop in a wooden box."
+      }
     },
     "form": {
       "title": "Leave a message",
@@ -133,13 +186,25 @@
       "message": "Message",
       "giftTo": "Who is it for",
       "submit": "Send",
-      "note": "No online payment. This is a concept project."
-    }
+      "note": "No online payment. This is a concept project.",
+      "required": "Please fill this in.",
+      "invalidEmail": "That email does not look right.",
+      "sentConcept": "Thank you. This is a concept project, so your message was not sent. When it launches for real, we will reply by email.",
+      "openingMail": "Opening your email app…",
+      "giftMode": "Send a gift",
+      "orderMode": "Order",
+      "modeLabel": "You want to"
+    },
+    "priceNote": "Price on request.",
+    "volume": "{n} ml",
+    "bottles": "{n} bottles",
+    "choose": "Choose this"
   },
   "footer": {
     "concept": "Concept project by Quies Studio. Not a real product.",
     "credits": "Design and development: Quies Studio",
-    "social": "Social"
+    "social": "Social",
+    "lang": "Tiếng Việt"
   },
   "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ"
 }

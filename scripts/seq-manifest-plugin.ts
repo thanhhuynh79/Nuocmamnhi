@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -13,6 +14,8 @@ const VIRTUAL = 'virtual:seq-manifest';
 const RESOLVED = '\0' + VIRTUAL;
 const AUDIO = 'virtual:audio-manifest';
 const AUDIO_RESOLVED = '\0' + AUDIO;
+const REAL = 'virtual:real-assets';
+const REAL_RESOLVED = '\0' + REAL;
 const FRAME = /^frame_(\d{4})\.(webp|jpg|jpeg|avif|png)$/;
 
 export function seqManifest(): Plugin {
@@ -59,9 +62,27 @@ export function seqManifest(): Plugin {
     resolveId(id) {
       if (id === VIRTUAL) return RESOLVED;
       if (id === AUDIO) return AUDIO_RESOLVED;
+      if (id === REAL) return REAL_RESOLVED;
       return undefined;
     },
     async load(id) {
+      if (id === REAL_RESOLVED) {
+        // Image slots that hold a real file (not a generated placeholder, checked by hash).
+        const pub = path.join(root, 'public');
+        const regPath = path.join(pub, 'assets/placeholders.json');
+        const reg: Record<string, string> = fs.existsSync(regPath) ? JSON.parse(fs.readFileSync(regPath, 'utf8')) : {};
+        const real: string[] = [];
+        for (const dir of ['assets/products', 'assets/photos/cuabe']) {
+          const abs = path.join(pub, dir);
+          if (!fs.existsSync(abs)) continue;
+          for (const f of fs.readdirSync(abs)) {
+            const rel = `${dir}/${f}`;
+            const hash = crypto.createHash('sha1').update(fs.readFileSync(path.join(abs, f))).digest('hex');
+            if (reg[rel] !== hash) real.push(`/${rel}`);
+          }
+        }
+        return `export default ${JSON.stringify(real)};`;
+      }
       if (id === AUDIO_RESOLVED) {
         // public/assets/audio/<cue>.(mp3|m4a|ogg|webm) → { cue: url }
         const dir = path.join(root, 'public/assets/audio');

@@ -73,14 +73,43 @@
     "hint": "Chạm vào từng món",
     "close": "Đóng",
     "dishes": {
-      "chen": { "name": "Chén nước mắm", "memory": "Ở giữa mâm, ai cũng với tới được.", "how": "Nước chấm cơ bản: nước mắm, đường, chanh, nước ấm, tỏi ớt, nêm đến khi vừa miệng." },
-      "cakho": { "name": "Cá kho tộ", "memory": "Nồi đất kho liu riu từ chiều, cả xóm ngửi thấy.", "how": "Nước mắm vào từ đầu để thấm, thêm một chút cuối cùng cho thơm." },
-      "canhchua": { "name": "Canh chua", "memory": "Chua của me, ngọt của cá, mát cho ngày nắng.", "how": "Nêm nước mắm khi tắt bếp để giữ mùi." },
-      "raumuong": { "name": "Rau muống luộc", "memory": "Món rẻ nhất mâm, mà hết nhanh nhất.", "how": "Chấm thẳng vào chén nước mắm tỏi ớt." },
-      "trung": { "name": "Trứng chiên", "memory": "Món của mẹ khi về muộn.", "how": "Vài giọt nước mắm đánh cùng trứng, thay cho muối." },
-      "dualeo": { "name": "Dưa leo", "memory": "Giòn, mát, ăn kèm cho đỡ ngấy.", "how": "Không cần gì thêm. Hoặc chấm nhẹ một chút." },
-      "com": { "name": "Cơm", "memory": "Mỗi người một chén, ai về muộn vẫn được phần.", "how": "Một thìa nước mắm chan cơm nóng, ngày xưa vậy là đủ." }
-    }
+      "chen": {
+        "name": "Chén nước mắm",
+        "memory": "Ở giữa mâm, ai cũng với tới được.",
+        "how": "Nước chấm cơ bản: nước mắm, đường, chanh, nước ấm, tỏi ớt, nêm đến khi vừa miệng."
+      },
+      "cakho": {
+        "name": "Cá kho tộ",
+        "memory": "Nồi đất kho liu riu từ chiều, cả xóm ngửi thấy.",
+        "how": "Nước mắm vào từ đầu để thấm, thêm một chút cuối cùng cho thơm."
+      },
+      "canhchua": {
+        "name": "Canh chua",
+        "memory": "Chua của me, ngọt của cá, mát cho ngày nắng.",
+        "how": "Nêm nước mắm khi tắt bếp để giữ mùi."
+      },
+      "raumuong": {
+        "name": "Rau muống luộc",
+        "memory": "Món rẻ nhất mâm, mà hết nhanh nhất.",
+        "how": "Chấm thẳng vào chén nước mắm tỏi ớt."
+      },
+      "trung": {
+        "name": "Trứng chiên",
+        "memory": "Món của mẹ khi về muộn.",
+        "how": "Vài giọt nước mắm đánh cùng trứng, thay cho muối."
+      },
+      "dualeo": {
+        "name": "Dưa leo",
+        "memory": "Giòn, mát, ăn kèm cho đỡ ngấy.",
+        "how": "Không cần gì thêm. Hoặc chấm nhẹ một chút."
+      },
+      "com": {
+        "name": "Cơm",
+        "memory": "Mỗi người một chén, ai về muộn vẫn được phần.",
+        "how": "Một thìa nước mắm chan cơm nóng, ngày xưa vậy là đủ."
+      }
+    },
+    "howLabel": "Với nước mắm"
   },
   "c6": {
     "label": "06 — Làng chài Cửa Bé",
@@ -106,11 +135,26 @@
     "label": "07 — Từ biển đến chai",
     "title": "Từ biển đến chai.",
     "steps": [
-      { "title": "Đánh bắt cá cơm", "text": "Cá cơm đánh bắt ngoài khơi Nha Trang, đưa về bờ khi còn tươi." },
-      { "title": "Trộn muối", "text": "Trộn cá với muối hạt, thường ba phần cá, một phần muối." },
-      { "title": "Ủ chượp", "text": "Ủ trong thùng gỗ khoảng 11–15 tháng, tùy nhà thùng." },
-      { "title": "Rút nước mắm nhĩ", "text": "Mở vòi ở chân thùng, rút lấy nước cốt đầu tiên." },
-      { "title": "Đóng chai", "text": "Lắng, lọc, và đóng chai thủy tinh." }
+      {
+        "title": "Đánh bắt cá cơm",
+        "text": "Cá cơm đánh bắt ngoài khơi Nha Trang, đưa về bờ khi còn tươi."
+      },
+      {
+        "title": "Trộn muối",
+        "text": "Trộn cá với muối hạt, thường ba phần cá, một phần muối."
+      },
+      {
+        "title": "Ủ chượp",
+        "text": "Ủ trong thùng gỗ khoảng 11–15 tháng, tùy nhà thùng."
+      },
+      {
+        "title": "Rút nước mắm nhĩ",
+        "text": "Mở vòi ở chân thùng, rút lấy nước cốt đầu tiên."
+      },
+      {
+        "title": "Đóng chai",
+        "text": "Lắng, lọc, và đóng chai thủy tinh."
+      }
     ]
   },
   "c8": {
@@ -121,9 +165,18 @@
     "gift": "Gửi quà cho người thân",
     "degreeLabel": "Độ đạm",
     "products": {
-      "everyday": { "name": "{brand} Thường Ngày", "desc": "Cho bữa cơm mỗi ngày." },
-      "first-press": { "name": "{brand} Giọt Đầu", "desc": "Nước mắm nhĩ rút lần đầu." },
-      "gift": { "name": "Hộp Quà Quây Quần", "desc": "Hai chai Giọt Đầu trong hộp gỗ." }
+      "everyday": {
+        "name": "{brand} Thường Ngày",
+        "desc": "Cho bữa cơm mỗi ngày."
+      },
+      "first-press": {
+        "name": "{brand} Giọt Đầu",
+        "desc": "Nước mắm nhĩ rút lần đầu."
+      },
+      "gift": {
+        "name": "Hộp Quà Quây Quần",
+        "desc": "Hai chai Giọt Đầu trong hộp gỗ."
+      }
     },
     "form": {
       "title": "Gửi lời nhắn",
@@ -133,13 +186,25 @@
       "message": "Lời nhắn",
       "giftTo": "Gửi tặng ai",
       "submit": "Gửi",
-      "note": "Không thanh toán trực tuyến. Đây là dự án ý tưởng."
-    }
+      "note": "Không thanh toán trực tuyến. Đây là dự án ý tưởng.",
+      "required": "Vui lòng điền mục này.",
+      "invalidEmail": "Email chưa đúng định dạng.",
+      "sentConcept": "Cảm ơn bạn. Đây là dự án ý tưởng nên lời nhắn chưa được gửi đi. Khi ra mắt thật, chúng tôi sẽ hồi âm qua email.",
+      "openingMail": "Đang mở ứng dụng email của bạn…",
+      "giftMode": "Gửi quà",
+      "orderMode": "Đặt mua",
+      "modeLabel": "Bạn muốn"
+    },
+    "priceNote": "Giá sẽ báo khi bạn liên hệ.",
+    "volume": "{n} ml",
+    "bottles": "{n} chai",
+    "choose": "Chọn sản phẩm này"
   },
   "footer": {
     "concept": "Dự án ý tưởng của Quies Studio. Không phải sản phẩm thật.",
     "credits": "Thiết kế và phát triển: Quies Studio",
-    "social": "Mạng xã hội"
+    "social": "Mạng xã hội",
+    "lang": "English"
   },
   "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ"
 }
