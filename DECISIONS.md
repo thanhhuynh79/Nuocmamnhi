@@ -54,3 +54,11 @@ Decisions made without asking, per brief section 9.4. Newest at the bottom of ea
 | 36 | Sound: Web Audio, off by default, starts only after a gesture; real files in `public/assets/audio/<room|murmur|plink|clink>.mp3` win, otherwise quiet synthesized stand-ins | Complete experience from day one, nothing loads unless sound is on. |
 
 Lighthouse mobile at M2: Performance 97, Accessibility 100, Best Practices 100, SEO 100, LCP 0.8 s, CLS 0, TBT 60 ms.
+
+## Photo-led pivot (owner feedback: drawn scenes felt fake; bottle read as wine; no family, no real food)
+37. Story scenes now use real photographs (Creative Commons, from Openverse/Flickr), listed with author, licence and link in src/content/photos.ts and the footer "Nguồn ảnh". All marked "Ảnh minh hoạ"; captions no longer claim Cửa Bé. Owner swaps by dropping files with the same names into public/assets/photos/story/.
+38. C1 = barrel house photo (push-in). C5 = top-down home dinner photo with hands reaching in, hotspots on real dishes; a framed three-generation Tết photo arrives with the closing line. C6 = dawn basket boats + 6-photo grid.
+39. A real bowl of nước chấm (photo "dipping-bowl") is composited into the centre of the table photo (scripts/composite-table.mjs) so the pour lands on a visible chén; disclosed in the footer note.
+40. Bottle redrawn: squat, square-shouldered, short neck, wooden stopper with twine, wrapped kraft label.
+41. Faces shown, multi-generation (owner decision, overrides the earlier "hands only" brief).
+- Lighthouse after pivot (mobile): Perf 98, A11y 100, BP 100, SEO 100, LCP 0.8 s, CLS 0, 520 KiB.

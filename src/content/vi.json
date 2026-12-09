@@ -78,30 +78,30 @@
         "memory": "Ở giữa mâm, ai cũng với tới được.",
         "how": "Nước chấm cơ bản: nước mắm, đường, chanh, nước ấm, tỏi ớt, nêm đến khi vừa miệng."
       },
-      "cakho": {
-        "name": "Cá kho tộ",
-        "memory": "Nồi đất kho liu riu từ chiều, cả xóm ngửi thấy.",
+      "kho": {
+        "name": "Món kho",
+        "memory": "Kho liu riu từ chiều, cả xóm ngửi thấy.",
         "how": "Nước mắm vào từ đầu để thấm, thêm một chút cuối cùng cho thơm."
-      },
-      "canhchua": {
-        "name": "Canh chua",
-        "memory": "Chua của me, ngọt của cá, mát cho ngày nắng.",
-        "how": "Nêm nước mắm khi tắt bếp để giữ mùi."
-      },
-      "raumuong": {
-        "name": "Rau muống luộc",
-        "memory": "Món rẻ nhất mâm, mà hết nhanh nhất.",
-        "how": "Chấm thẳng vào chén nước mắm tỏi ớt."
       },
       "trung": {
         "name": "Trứng chiên",
         "memory": "Món của mẹ khi về muộn.",
         "how": "Vài giọt nước mắm đánh cùng trứng, thay cho muối."
       },
-      "dualeo": {
-        "name": "Dưa leo",
-        "memory": "Giòn, mát, ăn kèm cho đỡ ngấy.",
-        "how": "Không cần gì thêm. Hoặc chấm nhẹ một chút."
+      "dauque": {
+        "name": "Đậu que xào",
+        "memory": "Xào lửa lớn, còn giòn là được.",
+        "how": "Một vòng nước mắm quanh thành chảo, dậy mùi là tắt bếp."
+      },
+      "bapcai": {
+        "name": "Bắp cải xào",
+        "memory": "Món rẻ nhất mâm, mà hết nhanh nhất.",
+        "how": "Nêm nước mắm thay muối, rau ngọt hơn."
+      },
+      "dauhu": {
+        "name": "Đậu hũ sốt cà",
+        "memory": "Món mấy đứa nhỏ tranh nhau.",
+        "how": "Vài giọt nước mắm vào sốt cà chua cho tròn vị."
       },
       "com": {
         "name": "Cơm",
@@ -109,7 +109,9 @@
         "how": "Một thìa nước mắm chan cơm nóng, ngày xưa vậy là đủ."
       }
     },
-    "howLabel": "Với nước mắm"
+    "howLabel": "Với nước mắm",
+    "printCaption": "Tết ở nhà, ba thế hệ · ảnh minh hoạ",
+    "printAlt": "Một gia đình ba thế hệ ngồi quanh mâm cơm Tết trên chiếu, cùng nâng ly."
   },
   "c6": {
     "label": "06 — Làng chài Cửa Bé",
@@ -119,17 +121,18 @@
     "honesty": "Làng nghề đang đổi thay, nhưng mỗi thùng vẫn được ủ bằng tay và thời gian.",
     "pin": "Cửa Bé, Nha Trang",
     "photos": {
-      "01": "Thuyền thúng neo ở bến Cửa Bé lúc bình minh",
-      "02": "Lưới phơi trên bãi",
-      "03": "Giàn phơi cá cơm",
+      "01": "Thuyền thúng nằm trên cát",
+      "02": "Quăng lưới buổi sớm",
+      "03": "Chợ cá lúc rạng đông",
       "04": "Dãy thùng gỗ trong nhà thùng",
-      "05": "Bàn tay trộn cá với muối",
-      "06": "Mặt nước cửa sông buổi sớm",
+      "05": "Một đời đi biển",
+      "06": "Bến thuyền dưới chân núi",
       "07": "Thuyền đánh cá cập bến",
       "08": "Muối hạt trong thúng",
       "09": "Vòi rút nước mắm ở chân thùng",
       "10": "Ngõ nhỏ trong làng chài"
-    }
+    },
+    "photosNote": "Ảnh minh hoạ từ các làng chài miền biển Việt Nam, giấy phép Creative Commons. Ảnh Cửa Bé thật sẽ thay vào khi có."
   },
   "c7": {
     "label": "07 — Từ biển đến chai",
@@ -204,7 +207,12 @@
     "concept": "Dự án ý tưởng của Quies Studio. Không phải sản phẩm thật.",
     "credits": "Thiết kế và phát triển: Quies Studio",
     "social": "Mạng xã hội",
-    "lang": "English"
+    "lang": "English",
+    "photoCredits": "Nguồn ảnh",
+    "photoNote": "Ảnh minh hoạ dùng theo giấy phép Creative Commons, đã cắt cúp, chỉnh màu; chén nước mắm được ghép vào ảnh mâm cơm. Không ảnh nào chụp tại Cửa Bé hay sản phẩm này. Ảnh BY-SA được chia sẻ lại theo cùng giấy phép."
   },
-  "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ"
+  "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ",
+  "photo": {
+    "illustrative": "Ảnh minh hoạ"
+  }
 }

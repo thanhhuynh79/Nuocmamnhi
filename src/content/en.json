@@ -78,30 +78,30 @@
         "memory": "In the middle, within everyone's reach.",
         "how": "Basic dipping sauce: fish sauce, sugar, lime, warm water, garlic and chilli, adjusted until it tastes right."
       },
-      "cakho": {
-        "name": "Cá kho tộ, caramelised fish in clay",
-        "memory": "A clay pot simmering since the afternoon, the whole lane can smell it.",
-        "how": "Fish sauce goes in at the start to soak in, and a little at the end for aroma."
-      },
-      "canhchua": {
-        "name": "Canh chua, sour soup",
-        "memory": "Sour tamarind, sweet fish, cool on a hot day.",
-        "how": "Season with fish sauce once the heat is off to keep the aroma."
-      },
-      "raumuong": {
-        "name": "Boiled morning glory",
-        "memory": "The cheapest dish on the table, and the first to go.",
-        "how": "Dip it straight into the garlic and chilli fish sauce."
+      "kho": {
+        "name": "Braised dish",
+        "memory": "Simmered low since the afternoon; the whole lane can smell it.",
+        "how": "Fish sauce goes in at the start to soak in, and a little more at the end for aroma."
       },
       "trung": {
         "name": "Fried egg",
         "memory": "What mum made when someone came home late.",
         "how": "A few drops of fish sauce beaten into the egg, instead of salt."
       },
-      "dualeo": {
-        "name": "Cucumber",
-        "memory": "Crisp and cool, to balance the richness.",
-        "how": "Nothing needed. Or a light dip."
+      "dauque": {
+        "name": "Stir-fried green beans",
+        "memory": "High heat, still crunchy, done.",
+        "how": "A ring of fish sauce around the hot wok; when it smells, turn off the heat."
+      },
+      "bapcai": {
+        "name": "Stir-fried cabbage",
+        "memory": "The cheapest dish on the table, and the first one gone.",
+        "how": "Season with fish sauce instead of salt; the cabbage tastes sweeter."
+      },
+      "dauhu": {
+        "name": "Tofu in tomato sauce",
+        "memory": "The one the kids fight over.",
+        "how": "A few drops of fish sauce round out the tomato sauce."
       },
       "com": {
         "name": "Rice",
@@ -109,7 +109,9 @@
         "how": "A spoon of fish sauce over hot rice. Once, that was a meal."
       }
     },
-    "howLabel": "With fish sauce"
+    "howLabel": "With fish sauce",
+    "printCaption": "Tết at home, three generations · illustrative photo",
+    "printAlt": "A three-generation family sitting around a Tết meal on the floor, raising their glasses."
   },
   "c6": {
     "label": "06 — Cửa Bé village",
@@ -119,17 +121,18 @@
     "honesty": "The village is changing, but every barrel is still aged by hand and by time.",
     "pin": "Cửa Bé, Nha Trang",
     "photos": {
-      "01": "Basket boats moored at Cửa Bé at dawn",
-      "02": "Fishing nets drying on the shore",
-      "03": "Racks of drying anchovies",
-      "04": "A row of wooden barrels in the barrel house",
-      "05": "Hands mixing fish with salt",
-      "06": "The river mouth in early light",
+      "01": "Basket boats resting on the sand",
+      "02": "Casting a net in the early light",
+      "03": "The fish market at first light",
+      "04": "A row of wooden vats in a barrel house",
+      "05": "A lifetime at sea",
+      "06": "Boats at anchor below the hills",
       "07": "A fishing boat coming in",
       "08": "Coarse salt in a woven basket",
       "09": "The tap at the base of a barrel",
       "10": "A narrow lane in the fishing village"
-    }
+    },
+    "photosNote": "Illustrative photos from fishing villages along Vietnam's coast, under Creative Commons licences. Real photos of Cửa Bé will replace them."
   },
   "c7": {
     "label": "07 — From sea to bottle",
@@ -204,7 +207,12 @@
     "concept": "Concept project by Quies Studio. Not a real product.",
     "credits": "Design and development: Quies Studio",
     "social": "Social",
-    "lang": "Tiếng Việt"
+    "lang": "Tiếng Việt",
+    "photoCredits": "Photo credits",
+    "photoNote": "Illustrative photos used under Creative Commons licences, cropped and colour-graded; the bowl of fish sauce is composited into the table photo. None were taken in Cửa Bé or show this product. BY-SA images are shared under the same licence."
   },
-  "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ"
+  "typeTest": "Nước mắm nhĩ — Ơ ơ Ư ư ế ộ ữ Ấ Ặ",
+  "photo": {
+    "illustrative": "Illustrative photo"
+  }
 }

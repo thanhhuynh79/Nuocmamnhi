@@ -279,3 +279,27 @@ html.scroll-locked,
 html.scroll-locked body {
   overflow: hidden;
 }
+
+.footer__photos {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+  color: var(--salt-dim);
+}
+.footer__photos summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.footer__photos ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+.footer__photos a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

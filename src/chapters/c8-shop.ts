@@ -27,14 +27,14 @@ export function initShop(): void {
         svg(`<svg viewBox="0 0 520 600" focusable="false">
           <rect x="20" y="380" width="480" height="200" fill="#3b2818"/><rect x="20" y="380" width="480" height="14" fill="#4a3322"/>
           ${[0, 1, 2, 3].map((k) => `<rect x="20" y="${420 + k * 40}" width="480" height="2" fill="#2a1c11"/>`).join('')}
-          <g transform="translate(70 30) scale(0.62)">${bottleMarkup({ id: `shop-${p.id}-a`, level: 0.8, label: true, degree: p.degreeN })}</g>
-          <g transform="translate(270 30) scale(0.62)">${bottleMarkup({ id: `shop-${p.id}-b`, level: 0.8, label: true, degree: p.degreeN })}</g>
+          <g transform="translate(60 60) scale(0.74)">${bottleMarkup({ id: `shop-${p.id}-a`, level: 0.8, label: true, degree: p.degreeN })}</g>
+          <g transform="translate(262 60) scale(0.74)">${bottleMarkup({ id: `shop-${p.id}-b`, level: 0.8, label: true, degree: p.degreeN })}</g>
           <rect x="20" y="470" width="480" height="110" fill="#3b2818"/><rect x="20" y="470" width="480" height="6" fill="#4a3322"/>
           <text x="260" y="535" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="300" font-size="40" fill="#cbb48a">${brand.name}</text>
         </svg>`),
       );
     } else {
-      art.append(svg(`<svg viewBox="-60 -20 320 580" focusable="false">${bottleMarkup({ id: `shop-${p.id}`, level: p.id === 'everyday' ? 0.85 : 0.75, label: true, degree: p.degreeN })}</svg>`));
+      art.append(svg(`<svg viewBox="-60 -20 320 480" focusable="false">${bottleMarkup({ id: `shop-${p.id}`, level: p.id === 'everyday' ? 0.85 : 0.75, label: true, degree: p.degreeN })}</svg>`));
     }
   }
 
