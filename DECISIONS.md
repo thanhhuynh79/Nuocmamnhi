@@ -39,3 +39,18 @@ Decisions made without asking, per brief section 9.4. Newest at the bottom of ea
 | 26 | Reduced motion: no pinning, no Lenis, one still frame, counter shows 11. Data saver: one still frame only | Measured: data saver requests exactly 1 frame. |
 | 27 | Liquid-level line fills from the bottom up, with a small glowing meniscus | It reads as a liquid rising, not a generic scrollbar. Decorative, `aria-hidden`. |
 | 28 | Persistent order button appears once C3 is 40% into view and stays to the end | Brief: CTA from Chapter 3 onward. |
+
+## M2
+
+| # | Decision | Why |
+|---|---|---|
+| 29 | Pins are CSS `position: sticky` inside a taller track; ScrollTrigger only scrubs | GSAP's pin wraps elements in a new node, which made the C1 headline repaint after the loader (LCP 3.4 s). Sticky: LCP 0.8 s, and native, jitter-free pinning on iOS Safari. |
+| 30 | Scenes are built lazily when within ~2 screens (idle callback); track heights are set up front | Scroll positions are final from the first frame; main-thread work at load dropped (TBT 230 → 60 ms). |
+| 31 | Preload 4 font files (Fraunces 300 + Be Vietnam Pro 400, latin + vietnamese) | First screen renders in the right fonts without a late swap. |
+| 32 | C1 drawn barrel: SVG mouth with staves and hoop, breathing amber glow, canvas salt particles that spread as the camera pushes | Reads as "inside the barrel" without footage. Footage replaces it automatically. |
+| 33 | C2 drop: 6 hand-drawn shapes morphed with MorphSVG (bead → swell → hang → neck → detach → round), a residual bead stays on the tap, squash-and-settle overshoot, then an accelerating fall and a held beat | Viscous, never linear. The "plink" cue fires once at detach. |
+| 34 | C3 bottle: one shared SVG bottle (also used in C4 and the shop), liquid level and stream scrubbed, label revealed by a clip rect | The label text is product packaging, so it stays in Vietnamese in both languages; it is marked "CONCEPT · QUIES STUDIO". |
+| 35 | Parallax: pointer on desktop; gyroscope only on browsers that grant it without a prompt (Android). iOS is never asked | Brief: gyroscope only with permission; we do not interrupt the story with a dialog. |
+| 36 | Sound: Web Audio, off by default, starts only after a gesture; real files in `public/assets/audio/<room|murmur|plink|clink>.mp3` win, otherwise quiet synthesized stand-ins | Complete experience from day one, nothing loads unless sound is on. |
+
+Lighthouse mobile at M2: Performance 97, Accessibility 100, Best Practices 100, SEO 100, LCP 0.8 s, CLS 0, TBT 60 ms.

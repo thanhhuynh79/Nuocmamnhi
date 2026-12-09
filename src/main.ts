@@ -5,6 +5,9 @@ import './styles/base.css';
 import './styles/ui.css';
 import './styles/chapters.css';
 import { c1 } from './chapters/c1-barrel';
+import { c2 } from './chapters/c2-drop';
+import { c3 } from './chapters/c3-bottle';
+import { initAudio, setAmbience, type Ambience } from './engine/audio';
 import { mountChapters } from './engine/chapters';
 import { markEnv } from './engine/env';
 import { initI18n } from './engine/i18n';
@@ -13,12 +16,13 @@ import { initProgressLine } from './engine/progress-line';
 import { gsap, initScroll, ScrollTrigger } from './engine/scroll';
 import { initUI } from './engine/ui';
 
-const chapters = [c1];
+const chapters = [c1, c2, c3];
 
 async function boot(): Promise<void> {
   markEnv();
   initScroll();
   initUI();
+  initAudio();
   const i18n = initI18n();
 
   const c1el = document.getElementById('c1')!;
@@ -31,6 +35,7 @@ async function boot(): Promise<void> {
   mountChapters(chapters);
   initProgressLine();
   initPersistentCta();
+  initAmbience({ c1: 'room', c5: 'murmur' });
   // Fonts and pins can shift layout: measure once everything is in place.
   ScrollTrigger.refresh();
 }
@@ -46,6 +51,20 @@ function initPersistentCta(): void {
     onEnter: () => cta.classList.add('is-visible'),
     onLeaveBack: () => cta.classList.remove('is-visible'),
   });
+}
+
+/** Ambient sound follows the chapter on screen (only audible if the visitor turned sound on). */
+function initAmbience(map: Record<string, Ambience>): void {
+  for (const [id, name] of Object.entries(map)) {
+    const elx = document.getElementById(id);
+    if (!elx) continue;
+    ScrollTrigger.create({
+      trigger: elx.closest('.is-pinned') ?? elx,
+      start: 'top 50%',
+      end: 'bottom 50%',
+      onToggle: (self) => setAmbience(self.isActive ? name : null),
+    });
+  }
 }
 
 void boot();

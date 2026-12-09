@@ -59,7 +59,7 @@ const state = (page) =>
 
 async function settle(page, y) {
   await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y);
-  await page.waitForTimeout(1400); // Lenis + scrub catch up
+  await page.waitForTimeout(1100); // Lenis + scrub catch up
 }
 
 try {
@@ -76,20 +76,30 @@ try {
     const loaderMs = Date.now() - t0;
     const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
     const c1len = await page.evaluate(() => {
-      const st = document.getElementById('c1').parentElement; // pin-spacer
-      return st.offsetHeight - innerHeight;
+      const sp = document.getElementById('c1').closest('.is-pinned');
+      return sp ? sp.offsetHeight - innerHeight : 0;
     });
-    const positions = [
-      ['c1-start', 0],
-      ['c1-mid', Math.round(c1len * 0.5)],
-      ['c1-end', Math.max(0, c1len - 2)],
-      ['mid-page', Math.round(max * 0.5)],
-      ['end', max],
-    ];
+    // One or two frames per chapter: inside pins at 35% and 92%, else at the section top.
+    const positions = await page.evaluate(() => {
+      const out = [];
+      for (const id of ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']) {
+        const sec = document.getElementById(id);
+        const sp = sec.closest('.is-pinned');
+        if (sp) {
+          const top = sp.getBoundingClientRect().top + scrollY;
+          const len = sp.offsetHeight - innerHeight;
+          out.push([`${id}-35`, Math.round(top + len * 0.35)], [`${id}-92`, Math.round(top + len * 0.92)]);
+        } else {
+          out.push([id, Math.round(sec.getBoundingClientRect().top + scrollY)]);
+        }
+      }
+      out.push(['end', document.documentElement.scrollHeight - innerHeight]);
+      return out;
+    });
     const rows = [];
     for (const [i, [name, y]] of positions.entries()) {
       await settle(page, y);
-      await page.screenshot({ path: `${out}/${s.name}-${i + 1}-${name}.png` });
+      await page.screenshot({ path: `${out}/${s.name}-${String(i + 1).padStart(2, '0')}-${name}.png` });
       rows.push({ at: name, ...(await state(page)) });
     }
     await settle(page, 0);
@@ -106,7 +116,7 @@ try {
     await page.goto(URL_);
     await page.waitForFunction(() => document.documentElement.classList.contains('is-loaded'), null, { timeout: 10000 });
     await page.waitForTimeout(600);
-    const pinned = await page.evaluate(() => !!document.querySelector('.pin-spacer'));
+    const pinned = await page.evaluate(() => !!document.querySelector('.is-pinned'));
     await page.screenshot({ path: `${out}/reduced-motion.png` });
     report.push({ reducedMotion: { errors, pinned, ...(await state(page)) } });
     await ctx.close();

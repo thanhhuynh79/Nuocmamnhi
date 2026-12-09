@@ -43,8 +43,28 @@ function i18nHtml(): Plugin {
   };
 }
 
+/** Preload the few font files the first screen needs (display + text, latin + vietnamese). */
+function preloadFonts(): Plugin {
+  const wanted = [/fraunces-latin-300-normal/, /fraunces-vietnamese-300-normal/, /be-vietnam-pro-latin-400-normal/, /be-vietnam-pro-vietnamese-400-normal/];
+  return {
+    name: 'nhi-preload-fonts',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const files = Object.keys(ctx.bundle ?? {}).filter((f) => f.endsWith('.woff2') && wanted.some((w) => w.test(f)));
+        return files.map((f) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', href: `/${f}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+          injectTo: 'head' as const,
+        }));
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [i18nHtml(), seqManifest()],
+  plugins: [i18nHtml(), seqManifest(), preloadFonts()],
   build: {
     // iOS Safari 15+ is a hard requirement.
     target: ['es2020', 'safari15'],

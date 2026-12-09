@@ -5,3 +5,8 @@ declare module 'virtual:seq-manifest' {
   const manifest: Record<string, SeqEntry>;
   export default manifest;
 }
+
+declare module 'virtual:audio-manifest' {
+  const files: Record<string, string>;
+  export default files;
+}

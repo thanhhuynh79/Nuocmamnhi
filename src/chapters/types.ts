@@ -13,7 +13,11 @@ export interface Chapter {
   id: string;
   /** Pin length in viewport heights (desktop; mobile is shortened by vhToPx). 0 = not pinned. */
   pinVh: number;
-  /** Full motion: build the scrubbed scene. */
+  /** Element to pin, if not the section itself (C4 + C5 share one pinned stage for the match cut). */
+  pinTarget?: string;
+  /** Reduced motion: the scene is still built, then frozen at this timeline progress. Default 1. */
+  staticAt?: number;
+  /** Build the scene. In reduced motion it is frozen at `staticAt`; ambient loops must check `motion`. */
   setup(section: HTMLElement): ChapterScene;
   /** Reduced motion / no pin: static frame. */
   setupStatic?(section: HTMLElement): void;

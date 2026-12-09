@@ -9,13 +9,15 @@
     "assets:placeholders": "node scripts/gen-placeholders.mjs",
     "shots": "node scripts/shots.mjs",
     "assets:demo-seq": "node scripts/gen-demo-seq.mjs",
-    "build:demo": "NHI_DEMO=1 npm run build"
+    "build:demo": "NHI_DEMO=1 npm run build",
+    "lh": "node scripts/lighthouse.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "lighthouse": "^13.7.0",
     "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"

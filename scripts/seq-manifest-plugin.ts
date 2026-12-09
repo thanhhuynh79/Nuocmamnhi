@@ -11,6 +11,8 @@ import type { Plugin } from 'vite';
  */
 const VIRTUAL = 'virtual:seq-manifest';
 const RESOLVED = '\0' + VIRTUAL;
+const AUDIO = 'virtual:audio-manifest';
+const AUDIO_RESOLVED = '\0' + AUDIO;
 const FRAME = /^frame_(\d{4})\.(webp|jpg|jpeg|avif|png)$/;
 
 export function seqManifest(): Plugin {
@@ -55,9 +57,23 @@ export function seqManifest(): Plugin {
       includeDemo = c.command === 'serve' || process.env.NHI_DEMO === '1';
     },
     resolveId(id) {
-      return id === VIRTUAL ? RESOLVED : undefined;
+      if (id === VIRTUAL) return RESOLVED;
+      if (id === AUDIO) return AUDIO_RESOLVED;
+      return undefined;
     },
     async load(id) {
+      if (id === AUDIO_RESOLVED) {
+        // public/assets/audio/<cue>.(mp3|m4a|ogg|webm) → { cue: url }
+        const dir = path.join(root, 'public/assets/audio');
+        const files: Record<string, string> = {};
+        if (fs.existsSync(dir)) {
+          for (const f of fs.readdirSync(dir)) {
+            const m = /^([\w-]+)\.(mp3|m4a|aac|ogg|webm)$/.exec(f);
+            if (m) files[m[1]] = `/assets/audio/${f}`;
+          }
+        }
+        return `export default ${JSON.stringify(files)};`;
+      }
       if (id !== RESOLVED) return;
       return `export default ${JSON.stringify(await scan())};`;
     },

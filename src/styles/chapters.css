@@ -2,6 +2,9 @@
    Scroll scenes (M1+) pin and animate on top of this. */
 .chapter {
   position: relative;
+}
+.chapter__frame {
+  position: relative;
   min-height: var(--vh100);
   display: flex;
   flex-direction: column;
@@ -179,9 +182,9 @@
   .photos img:nth-child(3) { grid-column: 2 / span 5; }
   .photos img:nth-child(4) { grid-column: 7 / span 6; }
 }
-.c6,
-.c7,
-.c8 {
+.c6 .chapter__frame,
+.c7 .chapter__frame,
+.c8 .chapter__frame {
   justify-content: flex-start;
 }
 .actions {
@@ -201,8 +204,14 @@
 .has-seq .ph {
   opacity: 0;
 }
-/* Pinned chapters are exactly one screen. */
-.motion-full .chapter.is-pinned {
+/* Pinning is CSS sticky: the track gets taller by the pin length and the frame sticks for that long.
+   Nothing is re-parented (keeps LCP stable) and iOS Safari scrolls it natively without jitter. */
+.motion-full .is-pinned {
+  height: calc(var(--vh100) + var(--pin, 0px));
+}
+.motion-full .is-pinned .chapter__frame {
+  position: sticky;
+  top: 0;
   height: var(--vh100);
   min-height: 0;
 }
@@ -214,3 +223,64 @@
   background: linear-gradient(to top, rgba(20, 17, 15, 0.85), rgba(20, 17, 15, 0) 55%);
   pointer-events: none;
 }
+
+/* Drawn scenes */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.has-seq .scene,
+.has-seq .particles {
+  display: none;
+}
+.js .chapter__stage .ph {
+  display: none;
+}
+
+/* C3 bottle */
+.bottle-wrap {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--topbar-h) + 0.5rem);
+  height: 36vh;
+  height: 36svh;
+  aspect-ratio: 200 / 560;
+  transform: translateX(-50%);
+}
+.bottle {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bottle-glow {
+  position: absolute;
+  inset: -30% -120%;
+  background: radial-gradient(closest-side, rgba(200, 121, 28, 0.22), transparent);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .bottle-wrap {
+    left: auto;
+    right: 16%;
+    top: 50%;
+    height: 76vh;
+    height: 76svh;
+    transform: translateY(-46%);
+  }
+  .c3 .chapter__copy {
+    align-content: center;
+  }
+  .c3 .chapter__frame {
+    justify-content: center;
+  }
+}
+/* No-JS / static fallback: the CSS placeholder bottle stays until JS draws the real one. */
